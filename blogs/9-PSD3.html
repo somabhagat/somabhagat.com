@@ -1,0 +1,1213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PSD3 and PSR: The Technical Deep Dive Every Payment Professional Needs to Read — Soma Bhagat</title>
+    <meta name="description" content="The EU payments framework is being rebuilt from the ground up. On 27 November 2025, the European Parliament and Council reached political agreement on PSD3 and the new Payment Services Regulation. Here is the definitive technical analysis of what changes, what it means for your product, and why the industry is migrating now — not later." />
+    <meta property="og:title" content="PSD3 and PSR: The Technical Deep Dive Every Payment Professional Needs to Read — Soma Bhagat" />
+    <meta property="og:description" content="The EU payments framework is being rebuilt from the ground up. On 27 November 2025, the European Parliament and Council reached political agreement on PSD3 and the new Payment Services Regulation. Here is the definitive technical analysis of what changes, what it means for your product, and why the industry is migrating now — not later." />
+    <meta property="og:type" content="article" />
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
+    <link rel="stylesheet" href="../assets/css/master.css" />
+    <link rel="stylesheet" href="../assets/css/article.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="site-brand" href="../index.html">
+          <span class="site-brand-name">Soma Bhagat</span>
+        </a>
+        <div class="site-nav-group">
+          <nav class="site-nav" aria-label="Primary">
+            <a href="../index.html">Home</a>
+            <a href="../allblogs.html" class="is-active">Blogs</a>
+            <a href="../about.html">About</a>
+            <a href="mailto:bhagatsoma@gmail.com">Contact</a>
+          </nav>
+          <div class="nav-social" aria-label="Social profiles">
+            <a
+              class="social-icon-link"
+              href="https://www.linkedin.com/in/soma-bhagat/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="4" fill="#0A66C2" />
+                <path
+                  fill="#ffffff"
+                  d="M7.5 9.5H5v9h2.5v-9zM6.25 5.25a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM19 13.1c0-2.4-1.3-3.85-3.4-3.85-1.55 0-2.3.85-2.65 1.45V9.5H10.5v9H13v-4.7c0-1.25.25-2.45 1.8-2.45 1.5 0 1.7 1.4 1.7 2.55v4.6H19v-5.4z"
+                />
+              </svg>
+            </a>
+            <a
+              class="social-icon-link"
+              href="https://www.freelance.de/freelancer/soma_bhagat"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Freelance.de"
+              title="Freelance.de"
+            >
+              <img src="../assets/images/icons/freelancede.svg" alt="Freelance.de" />
+            </a>
+            <a
+              class="social-icon-link"
+              href="https://www.xing.com/profile/Soma_Bhagat/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="XING"
+              title="XING"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#006567" d="M4.2 7.2h3.3l2.2 3.8-3.1 5.3H3.3l3.1-5.3-2.2-3.8z" />
+                <path fill="#B0D200" d="M14.7 3h3.6l-5.6 9.8L17 21h-3.6l-4.3-8.2L14.7 3z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="article-shell">
+      <div class="article-topbar">
+        <a class="back-link" href="../allblogs.html">&larr; Back to all blogs</a>
+        <span class="article-author-chip">Regulation & Sovereignty</span>
+      </div>
+
+      <article class="blog-wrap theme-blue">
+  <div class="blog-tag">Regulatory Deep Dive · Part 4</div>
+  <h1 class="blog-title">
+    PSD3 and PSR: <span>The Technical Deep Dive</span> Every Payment
+    Professional Needs to Read
+  </h1>
+  <p class="blog-standfirst">
+    The EU payments framework is being rebuilt from the ground up. On 27
+    November 2025, the European Parliament and Council reached political
+    agreement on PSD3 and the new Payment Services Regulation. Here is the
+    definitive technical analysis of what changes, what it means for your
+    product, and why the industry is migrating now — not later.
+  </p>
+
+  <div class="blog-byline">
+    <span>Regulatory Deep Dive · Part 4</span>
+    <div class="blog-byline-dot"></div>
+    <span>12 min read</span>
+  </div>
+
+  <div class="read-next">
+    <strong>Part of a series.</strong> This post is a deep dive into PSD3 and
+    PSR. The series starts with
+    <em>PSD1, PSD2, PSD3: 15 Years of European Payment Regulation Explained</em
+    >, followed by the deep dives into <a href="./7-PSD1.html">PSD1</a> and <a href="./8-PSD2.html">PSD2</a> specifically.
+  </div>
+
+  <div class="alert-box">
+    <div class="alert-label">
+      Legislative Update: Provisional agreement secured
+    </div>
+    <p>
+      Following the provisional political agreement reached between EU
+      co-legislators in November 2025, the final texts for PSD3 and PSR are
+      expected in H1 2026. Once published in the Official Journal, the PSR will
+      enter into force after 20 days, but its rules will not become fully
+      applicable until the end of an 18-month transition period, aligning with
+      the deadline for PSD3 national transposition (expected H2 2027 to Q2/Q3
+      2028).
+    </p>
+  </div>
+
+  <p>
+    After 13 years working across payment product development — including my
+    time at Mastercard — and completing an IHK qualification in application
+    development alongside an MBA in Finance — I have watched two complete
+    regulatory cycles reshape the European payments landscape. PSD1 created the
+    framework. PSD2 opened the rails. PSD3 and PSR are doing something more
+    ambitious: consolidating those rails, hardening the security architecture,
+    and introducing a structural split between licensing law and conduct law
+    with profound implications for how payment products are built.
+  </p>
+
+  <p>
+    This post is written for the practitioner. The product manager who needs to
+    understand the technical implications for their roadmap. The architect who
+    needs to understand what fraud data sharing means for their systems. The
+    compliance officer who needs to understand why the directive–regulation
+    split matters for their legal strategy.
+  </p>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-val">€233.8<span>tn</span></div>
+      <div class="stat-lbl">
+        Total value of non-cash payments in the Euro area (2025)
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">Nov<span> '25</span></div>
+      <div class="stat-lbl">Provisional political agreement reached</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">2027<span>–28</span></div>
+      <div class="stat-lbl">
+        Earliest full applicability (18–21 month transition)
+      </div>
+    </div>
+  </div>
+
+  <h2>The structural innovation: why PSD3 + PSR is not just PSD2 + 1</h2>
+  <p class="section-intro">
+    The most technically significant aspect of this package is not any
+    individual rule change — it is the decision to split the framework across
+    two instruments with fundamentally different legal effects.
+  </p>
+
+  <p>
+    PSD2 was a single directive. The result was predictable: 27 different
+    national implementations, each with local variations, creating exactly the
+    fragmentation the directive was supposed to eliminate. The PSD3 + PSR
+    package addresses this directly. <strong>PSD3 remains a directive</strong> —
+    governing licensing and supervision where national competent authority
+    discretion is legitimate. <strong>PSR is a regulation</strong> — governing
+    conduct obligations where uniform application across all 27 member states is
+    the point. A regulation does not require transposition. It becomes law
+    automatically, simultaneously, EU-wide on the day it enters into force.
+  </p>
+
+  <div class="split-grid">
+    <div class="split-card psd3">
+      <div class="split-badge b1">PSD3</div>
+      <div class="split-type">Directive — requires national transposition</div>
+      <div class="split-headline">Licensing &amp; supervision</div>
+      <ul class="split-list">
+        <li>Authorisation of payment institutions</li>
+        <li>Integrates EMIs as sub-category of PIs</li>
+        <li>Repeals PSD2 and EMD2</li>
+        <li>Passporting and supervisory cooperation</li>
+        <li>National competent authority powers</li>
+        <li>Capital and governance requirements</li>
+        <li>18-month transposition period</li>
+        <li>Full applicability: Q2/Q3 2028</li>
+      </ul>
+    </div>
+    <div class="split-card psr">
+      <div class="split-badge b2">PSR</div>
+      <div class="split-type">Regulation — directly applicable EU-wide</div>
+      <div class="split-headline">Conduct &amp; consumer rules</div>
+      <ul class="split-list">
+        <li>Fraud prevention and liability</li>
+        <li>Strong Customer Authentication</li>
+        <li>Consumer protection and refund rights</li>
+        <li>Transparency and fee disclosure</li>
+        <li>Open banking conduct rules</li>
+        <li>IBAN-name verification (all transfers)</li>
+        <li>Applies 20 days after OJ publication</li>
+        <li>Uniform across all 27 member states</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pullquote">
+    <p>
+      PSD2 told 27 countries what to achieve. PSR tells all 27 countries exactly
+      what to do — in the same words, on the same day. That is the difference
+      between a directive and a regulation, and it is the most consequential
+      structural change in this package.
+    </p>
+  </div>
+
+  <h2>The six business problems PSD3 + PSR are designed to solve</h2>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <strong>Authorised Push Payment (APP) fraud — the liability gap</strong>
+        <p>
+          Under PSD2, if a consumer was deceived into authorising a fraudulent
+          payment, the loss was largely theirs. PSR closes this by making PSPs
+          liable for impersonation fraud and introducing mandatory consumer
+          refund rights. Online platforms that fail to remove notified
+          fraudulent content after notification also bear liability to PSPs who
+          reimburse defrauded customers.
+        </p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <strong
+          >Open banking API fragmentation — the performance problem</strong
+        >
+        <p>
+          PSD2 mandated APIs but not performance standards. PSD3/PSR mandates
+          quarterly API performance reporting, minimum uptime standards, and
+          standardised interfaces as the primary access mechanism. Banks can no
+          longer hide poor infrastructure behind nominal compliance.
+        </p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <strong>SCA rigidity — the user experience vs. security tension</strong>
+        <p>
+          PSR introduces flexible SCA — allowing two factors from the same
+          category, risk-based exemptions, and explicit accessibility
+          requirements. MIT transactions (subscriptions, recurring payments)
+          require only first-transaction SCA. MOTO transactions explicitly
+          exempt.
+        </p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <strong>Non-bank PSP exclusion from payment systems</strong>
+        <p>
+          PSD3 amends the Settlement Finality Directive (SFD) to give non-bank
+          PSPs direct access to designated EU payment systems with appropriate
+          safeguards, eliminating a critical dependency on commercial banking
+          relationships that gave incumbent banks structural leverage.
+        </p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <strong>Payee verification gap — the IBAN fraud vector</strong>
+        <p>
+          PSR mandates IBAN-name verification (Confirmation of Payee) for ALL EU
+          credit transfers, not just instant payments. Must be offered free of
+          charge to consumers. Closes a straightforward fraud vector: change the
+          IBAN in an invoice, collect the payment.
+        </p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <strong
+          >Regulatory fragmentation — the enforcement inconsistency</strong
+        >
+        <p>
+          PSR's direct applicability eliminates 27 different interpretations of
+          the same obligation. Conduct rules are identical across all member
+          states, with harmonised sanctions and no opportunity for national
+          variation to dilute consumer protection intent.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="diagram-wrap">
+    <div class="diagram-title">PSD3 + PSR — Regulatory Architecture</div>
+    <div class="lane">
+      <div class="lane-label">Legal instrument</div>
+      <div class="lane-content" style="gap: 12px; justify-content: center">
+        <div class="dnode dnode-blue" style="min-width: 160px">
+          <div class="dnode-title">PSD3 (Directive)</div>
+          <div class="dnode-sub">Licensing / supervision</div>
+        </div>
+        <div class="darrow">+</div>
+        <div class="dnode dnode-teal" style="min-width: 160px">
+          <div class="dnode-title">PSR (Regulation)</div>
+          <div class="dnode-sub">Conduct / consumer rules</div>
+        </div>
+        <div class="darrow">→</div>
+        <div class="dnode dnode-gray" style="min-width: 130px">
+          <div class="dnode-title">Replaces</div>
+          <div class="dnode-sub">PSD2 + EMD2</div>
+        </div>
+      </div>
+    </div>
+    <div class="lane">
+      <div class="lane-label">Application</div>
+      <div class="lane-content" style="gap: 12px; justify-content: center">
+        <div class="dnode dnode-blue" style="min-width: 170px">
+          <div class="dnode-title">National transposition</div>
+          <div class="dnode-sub">18 months → ~Q2/Q3 2028</div>
+        </div>
+        <div class="darrow">vs</div>
+        <div class="dnode dnode-teal" style="min-width: 170px">
+          <div class="dnode-title">Direct effect</div>
+          <div class="dnode-sub">20 days after OJ publication</div>
+        </div>
+      </div>
+    </div>
+    <div class="lane">
+      <div class="lane-label">Scope</div>
+      <div class="lane-content" style="gap: 8px; flex-wrap: wrap">
+        <div class="dnode dnode-blue" style="min-width: 110px">
+          <div class="dnode-title">PI licensing</div>
+        </div>
+        <div class="dnode dnode-blue" style="min-width: 110px">
+          <div class="dnode-title">EMI integration</div>
+        </div>
+        <div class="dnode dnode-teal" style="min-width: 110px">
+          <div class="dnode-title">Fraud rules</div>
+        </div>
+        <div class="dnode dnode-teal" style="min-width: 110px">
+          <div class="dnode-title">SCA framework</div>
+        </div>
+        <div class="dnode dnode-teal" style="min-width: 110px">
+          <div class="dnode-title">Open banking</div>
+        </div>
+      </div>
+    </div>
+    <div class="lane" style="border-bottom: none">
+      <div class="lane-label">Who is affected</div>
+      <div class="lane-content" style="gap: 8px; flex-wrap: wrap">
+        <div class="dnode dnode-gray" style="min-width: 80px">
+          <div class="dnode-title">Banks</div>
+        </div>
+        <div class="dnode dnode-gray" style="min-width: 80px">
+          <div class="dnode-title">PIs / EMIs</div>
+        </div>
+        <div class="dnode dnode-gray" style="min-width: 80px">
+          <div class="dnode-title">Fintechs</div>
+        </div>
+        <div class="dnode dnode-amber" style="min-width: 100px">
+          <div class="dnode-title">Online platforms</div>
+          <div class="dnode-sub">NEW inclusion</div>
+        </div>
+        <div class="dnode dnode-amber" style="min-width: 90px">
+          <div class="dnode-title">CASPs</div>
+          <div class="dnode-sub">Crypto PSPs</div>
+        </div>
+      </div>
+    </div>
+    <div class="diagram-legend">
+      <div class="dlegend-item">
+        <div class="dlegend-dot" style="background: #185fa5"></div>
+        PSD3 (Directive)
+      </div>
+      <div class="dlegend-item">
+        <div class="dlegend-dot" style="background: #0f6e56"></div>
+        PSR (Regulation)
+      </div>
+      <div class="dlegend-item">
+        <div class="dlegend-dot" style="background: #854f0b"></div>
+        New inclusions
+      </div>
+    </div>
+    <div class="diagram-source">
+      Source: European Commission Proposals COM(2023) 366 and 367; Provisional
+      political agreement November 2025
+    </div>
+  </div>
+
+  <h2>Technical comparison: PSD2 vs PSD3 + PSR</h2>
+
+  <table class="comp-table">
+    <tr>
+      <th>Dimension</th>
+      <th>PSD2 (current)</th>
+      <th>PSD3 + PSR (incoming)</th>
+    </tr>
+    <tr>
+      <td>Legal structure</td>
+      <td>Single directive — 27 national variations</td>
+      <td>
+        Split: <span class="tag-dir">Directive</span> (PSD3) +
+        <span class="tag-reg">Regulation</span> (PSR). Conduct rules uniform
+        EU-wide
+      </td>
+    </tr>
+    <tr>
+      <td>EMI framework</td>
+      <td>EMIs governed separately under EMD2</td>
+      <td>
+        EMIs integrated as PI sub-category. EMD2 repealed. Single supervisory
+        framework
+      </td>
+    </tr>
+    <tr>
+      <td>SCA factors</td>
+      <td>Two different factor categories mandatory</td>
+      <td>
+        Two factors — may be same category. Risk-based exemptions expanded.
+        Accessibility requirements added
+      </td>
+    </tr>
+    <tr>
+      <td>Recurring / MIT</td>
+      <td>Ambiguity on subsequent recurring transactions</td>
+      <td>
+        Only first transaction requires SCA for MIT. Subscriptions explicitly
+        exempted thereafter
+      </td>
+    </tr>
+    <tr>
+      <td>APP fraud liability</td>
+      <td>Authorised transactions = consumer liability</td>
+      <td>
+        PSPs liable for impersonation fraud. Extended refund rights. Online
+        platforms liable for unremoved notified fraud content
+      </td>
+    </tr>
+    <tr>
+      <td>IBAN-name verification</td>
+      <td>Mandatory for SEPA Instant only</td>
+      <td>
+        Mandatory for ALL EU credit transfers. Free of charge to consumers
+      </td>
+    </tr>
+    <tr>
+      <td>Open banking APIs</td>
+      <td>API mandated, no performance standards</td>
+      <td>
+        Quarterly performance reporting. Minimum uptime standards. Standardised
+        interfaces mandatory
+      </td>
+    </tr>
+    <tr>
+      <td>PSP system access</td>
+      <td>Non-banks excluded from many EU payment systems</td>
+      <td>
+        Non-banks gain direct access to designated payment systems (SFD
+        amendment)
+      </td>
+    </tr>
+    <tr>
+      <td>Fraud data sharing</td>
+      <td>No formal inter-PSP framework</td>
+      <td>
+        Formal fraud sharing platform. DPIA required. 5-year data retention
+      </td>
+    </tr>
+    <tr>
+      <td>Consent management</td>
+      <td>No standardised dashboard requirement</td>
+      <td>Mandatory permission dashboard for all open banking access grants</td>
+    </tr>
+    <tr>
+      <td>Crypto / MiCA</td>
+      <td>No framework — ambiguity on EMT classification</td>
+      <td>
+        PSR applies to certain EMT payment transactions. Streamlined
+        dual-authorisation for MiCA licensees
+      </td>
+    </tr>
+    <tr>
+      <td>Platform liability</td>
+      <td>No liability for online platforms</td>
+      <td>
+        Major platforms liable to PSPs if they fail to remove notified
+        fraudulent content
+      </td>
+    </tr>
+    <tr>
+      <td>Instant payment risk</td>
+      <td>No specific provision</td>
+      <td>
+        Banks may delay/block suspicious instant payments for intervention
+        window
+      </td>
+    </tr>
+    <tr>
+      <td>Enforcement</td>
+      <td>National enforcement — significant variation</td>
+      <td>
+        Harmonised sanctions. NCAs required to cooperate. No national flavours
+        under PSR
+      </td>
+    </tr>
+  </table>
+
+  <div style="margin: 2rem 0">
+    <div
+      style="
+        display: flex;
+        gap: 16px;
+        margin-bottom: 10px;
+        font-size: 12px;
+        color: #767676;
+        flex-wrap: wrap;
+      "
+    >
+      <span style="display: flex; align-items: center; gap: 4px"
+        ><span
+          style="
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            background: #185fa5;
+            display: inline-block;
+          "
+        ></span
+        >APP / Credit Transfer fraud (€bn, indicative)</span
+      >
+      <span style="display: flex; align-items: center; gap: 4px"
+        ><span
+          style="
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            background: #e24b4a;
+            display: inline-block;
+          "
+        ></span
+        >Card fraud losses (€bn, indicative)</span
+      >
+    </div>
+    <div style="position: relative; width: 100%; height: 240px">
+      <canvas id="fraudChart"></canvas>
+    </div>
+    <div
+      style="
+        font-size: 10px;
+        color: #aaa;
+        text-align: center;
+        margin-top: 8px;
+        font-style: italic;
+      "
+    >
+      Indicative data based on EBA fraud reports, ECB payments statistics, and
+      European Commission PSD3 impact assessment.
+    </div>
+  </div>
+
+  <h2>The SCA evolution: from binary factors to risk-based intelligence</h2>
+  <p class="section-intro">
+    SCA is the most operationally significant change for product teams.
+    Understanding the shift from rule-based to risk-based authentication is
+    essential for anyone building payment flows.
+  </p>
+
+  <p>
+    PSD2's SCA model was binary: two factors from two different categories. This
+    created friction in low-risk scenarios, accessibility barriers for users who
+    could not use all three factor categories, and was entirely unsuitable for
+    AI-agent-initiated transactions where no human is present. PSR introduces a
+    fundamentally more intelligent approach — risk-based exemptions, flexible
+    factor combinations, and explicit MIT carve-outs that align authentication
+    friction with actual transaction risk.
+  </p>
+
+  <div class="diagram-wrap">
+    <div class="diagram-title">SCA Framework — PSD2 vs PSR</div>
+    <div class="lane">
+      <div class="lane-label">PSD2 SCA</div>
+      <div class="lane-content" style="gap: 8px; justify-content: center">
+        <div class="dnode dnode-amber" style="min-width: 100px">
+          <div class="dnode-title">Knowledge</div>
+          <div class="dnode-sub">PIN / password</div>
+        </div>
+        <div class="darrow">+</div>
+        <div class="dnode dnode-amber" style="min-width: 100px">
+          <div class="dnode-title">Possession</div>
+          <div class="dnode-sub">Phone / token</div>
+        </div>
+        <div class="darrow">+</div>
+        <div class="dnode dnode-amber" style="min-width: 100px">
+          <div class="dnode-title">Inherence</div>
+          <div class="dnode-sub">Biometric</div>
+        </div>
+        <div class="darrow">→</div>
+        <div class="dnode dnode-red" style="min-width: 110px">
+          <div class="dnode-title">2 of 3</div>
+          <div class="dnode-sub">DIFFERENT categories</div>
+        </div>
+      </div>
+    </div>
+    <div class="lane">
+      <div class="lane-label">PSR SCA</div>
+      <div class="lane-content" style="gap: 8px; justify-content: center">
+        <div class="dnode dnode-blue" style="min-width: 120px">
+          <div class="dnode-title">Any 2 factors</div>
+          <div class="dnode-sub">Same category OK</div>
+        </div>
+        <div class="darrow">+</div>
+        <div class="dnode dnode-teal" style="min-width: 130px">
+          <div class="dnode-title">Risk-based exemptions</div>
+          <div class="dnode-sub">Low-risk txns exempt</div>
+        </div>
+        <div class="darrow">+</div>
+        <div class="dnode dnode-teal" style="min-width: 120px">
+          <div class="dnode-title">MIT exemption</div>
+          <div class="dnode-sub">Recurring: 1st txn only</div>
+        </div>
+      </div>
+    </div>
+    <div class="lane" style="border-bottom: none">
+      <div class="lane-label">PSR exemption categories</div>
+      <div class="lane-content" style="gap: 8px; flex-wrap: wrap">
+        <div class="dnode dnode-gray" style="min-width: 90px">
+          <div class="dnode-title">Low-value</div>
+          <div class="dnode-sub">&lt;€30 contactless</div>
+        </div>
+        <div class="dnode dnode-gray" style="min-width: 90px">
+          <div class="dnode-title">Trusted payees</div>
+          <div class="dnode-sub">Whitelisted</div>
+        </div>
+        <div class="dnode dnode-gray" style="min-width: 90px">
+          <div class="dnode-title">MIT / subscriptions</div>
+          <div class="dnode-sub">Post 1st txn</div>
+        </div>
+        <div class="dnode dnode-gray" style="min-width: 90px">
+          <div class="dnode-title">MOTO</div>
+          <div class="dnode-sub">Mail/tel orders</div>
+        </div>
+        <div class="dnode dnode-gray" style="min-width: 90px">
+          <div class="dnode-title">Low risk TRA</div>
+        </div>
+      </div>
+    </div>
+    <div class="diagram-source">
+      Source: PSR provisions on SCA; EBA SCA Guidelines; PSR political agreement
+      November 2025
+    </div>
+  </div>
+
+  <h2>Impact by stakeholder</h2>
+
+  <div class="impact-grid">
+    <div class="impact-card">
+      <div class="impact-who">Banks &amp; credit institutions</div>
+      <div class="impact-title">Infrastructure and liability overhaul</div>
+      <ul class="impact-list">
+        <li>Implement IBAN-name verification for all credit transfers</li>
+        <li>Build fraud information sharing capabilities and data platform</li>
+        <li>
+          Upgrade APIs to meet performance standards and quarterly reporting
+        </li>
+        <li>Redesign SCA flows for flexible factors and accessibility</li>
+        <li>Extend liability framework to cover impersonation fraud</li>
+        <li>Grant non-bank PSPs direct payment system access</li>
+        <li>Deploy suspicious transaction delay/blocking capability</li>
+      </ul>
+    </div>
+    <div class="impact-card">
+      <div class="impact-who">Payment institutions &amp; fintechs</div>
+      <div class="impact-title">
+        Licence consolidation and new market access
+      </div>
+      <ul class="impact-list">
+        <li>Assess EMI-to-PI migration path (EMD2 repealed)</li>
+        <li>
+          Evaluate direct payment system access — eliminates bank intermediary
+        </li>
+        <li>Update fraud monitoring and SCA engines to PSR standards</li>
+        <li>Build permission dashboard for open banking consent management</li>
+        <li>Review MiCA/PSD3 dual-authorisation if handling EMTs</li>
+        <li>Engage with EBA technical standard development 2026–2027</li>
+      </ul>
+    </div>
+    <div class="impact-card">
+      <div class="impact-who">PSPs and payment processors</div>
+      <div class="impact-title">Fraud liability and systems redesign</div>
+      <ul class="impact-list">
+        <li>Implement Confirmation of Payee integration</li>
+        <li>Build or join fraud data sharing platform</li>
+        <li>Update SCA — flexible factors, new exemption categories</li>
+        <li>Design compliant recurring payment flows (MIT exemption)</li>
+        <li>Update consumer notification and refund processes</li>
+      </ul>
+    </div>
+    <div class="impact-card">
+      <div class="impact-who">Online platforms &amp; big tech</div>
+      <div class="impact-title">New liability exposure</div>
+      <ul class="impact-list">
+        <li>
+          Major platforms liable for fraud if they fail to remove notified
+          content
+        </li>
+        <li>
+          Financial services advertising restrictions — authorised providers
+          only
+        </li>
+        <li>Must establish fraud notification and content removal processes</li>
+        <li>Legal review: when does platform content trigger PSR liability?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin: 2rem 0">
+    <div
+      style="
+        display: flex;
+        gap: 16px;
+        margin-bottom: 10px;
+        font-size: 12px;
+        color: #767676;
+        flex-wrap: wrap;
+      "
+    >
+      <span style="display: flex; align-items: center; gap: 4px"
+        ><span
+          style="
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            background: #185fa5;
+            display: inline-block;
+          "
+        ></span
+        >Compliance investment priority score (indicative, 0–10)</span
+      >
+    </div>
+    <div style="position: relative; width: 100%; height: 300px">
+      <canvas id="investChart"></canvas>
+    </div>
+    <div
+      style="
+        font-size: 10px;
+        color: #aaa;
+        text-align: center;
+        margin-top: 8px;
+        font-style: italic;
+      "
+    >
+      Indicative prioritisation based on regulatory text analysis and industry
+      compliance assessments.
+    </div>
+  </div>
+
+  <h2>The legislative timeline</h2>
+
+  <div class="timeline-line">
+    <div class="tl-item">
+      <div class="tl-dot filled"></div>
+      <div class="tl-year">June 2023</div>
+      <div class="tl-title">European Commission proposal published</div>
+      <div class="tl-body">
+        PSD3 (COM(2023) 366) and PSR (COM(2023) 367) officially published.
+        Industry consultation begins.
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot filled"></div>
+      <div class="tl-year">April 2024</div>
+      <div class="tl-title">European Parliament first reading</div>
+      <div class="tl-body">
+        ECON committee adopts draft reports. Parliament adopts both texts in
+        plenary vote, closing first reading.
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot filled"></div>
+      <div class="tl-year">June 2025</div>
+      <div class="tl-title">Council negotiating position</div>
+      <div class="tl-body">
+        EU Member States agree negotiating mandate. Trilogue negotiations
+        between Parliament, Council, and Commission begin.
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot now"></div>
+      <div class="tl-year green">27 Nov 2025 — NOW</div>
+      <div class="tl-title">Provisional political agreement reached</div>
+      <div class="tl-body">
+        At 1:25 AM in Strasbourg, co-legislators reach political agreement.
+        Technical trilogues underway to finalise text.
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot future"></div>
+      <div class="tl-year">Q1–Q2 2026</div>
+      <div class="tl-title">Final texts published in Official Journal</div>
+      <div class="tl-body">
+        Legal linguistic review and translation complete. PSR enters into force
+        20 days after publication. PSD3 enters into force same date.
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot future"></div>
+      <div class="tl-year">2026–2027</div>
+      <div class="tl-title">EBA develops technical standards</div>
+      <div class="tl-body">
+        EBA develops detailed PSR requirements on SCA, fraud detection, fraud
+        data sharing, and API standards. PSPs must monitor these closely.
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot future"></div>
+      <div class="tl-year">H2 2027 — Q2/Q3 2028</div>
+      <div class="tl-title">Full applicability</div>
+      <div class="tl-body">
+        PSR provisions fully applicable. PSD3 fully transposed. EMIs migrated to
+        PI framework. Full enforcement begins.
+      </div>
+    </div>
+  </div>
+
+  <h2>Why the industry is migrating now — not waiting</h2>
+
+  <div class="network-grid">
+    <div class="network-card">
+      <div class="network-icon">🏗</div>
+      <div>
+        <strong>Infrastructure lead times are too long</strong>
+        <p>
+          Confirmation of Payee for all credit transfers, fraud data sharing
+          platforms, suspicious payment blocking, API performance monitoring —
+          none of these are configuration changes. They are 12–18 month
+          engineering projects. An institution that waits for final text
+          publication in mid-2026 before beginning design work will not meet
+          2027–2028 compliance deadlines without significant operational risk.
+        </p>
+      </div>
+    </div>
+    <div class="network-card">
+      <div class="network-icon">📊</div>
+      <div>
+        <strong>The fraud trajectory is already forcing action</strong>
+        <p>
+          APP fraud has grown disproportionately faster than card fraud since
+          PSD2 took effect. The losses PSR is designed to address are not
+          hypothetical — they are current, material losses happening now.
+          Institutions that build PSR-standard fraud systems during the
+          transition period are reducing real losses today, not just preparing
+          for future compliance.
+        </p>
+      </div>
+    </div>
+    <div class="network-card">
+      <div class="network-icon">⚡</div>
+      <div>
+        <strong>The competitive advantage window is finite</strong>
+        <p>
+          PSR's uniform direct effect means that on the day it applies, every
+          PSP faces identical requirements. The differentiation comes not from
+          compliance itself, but from compliance quality and the product
+          innovations that better fraud data, richer open banking APIs, and more
+          flexible SCA enable. Early movers build those capabilities during
+          transition; late movers spend transition on emergency remediation.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">Preparation priorities for 2026</div>
+    <ul>
+      <li>
+        Map your current SCA implementation against PSR's new framework —
+        identify which flows need redesigning for flexible factors and MIT
+        exemptions
+      </li>
+      <li>
+        Assess Confirmation of Payee readiness — if you process credit transfers
+        without IBAN-name verification, this is your highest-priority build
+      </li>
+      <li>
+        Review your EMI licence structure — PSD3 integrates EMIs into the PI
+        framework. Understand the migration path and timeline
+      </li>
+      <li>
+        Engage with EBA consultation on PSR technical standards — implementation
+        details that matter most are defined here, not in primary legislation
+      </li>
+      <li>
+        Evaluate direct payment system access — for non-bank PSPs, eliminating
+        commercial bank intermediary is both compliance imperative and cost/risk
+        reduction
+      </li>
+      <li>
+        Begin fraud data sharing architecture — the PSR framework requires new
+        data infrastructure, DPIA processes, and legal agreements
+      </li>
+      <li>
+        Build or review your permission dashboard — this is a customer-facing
+        product requirement, not a compliance tick-box
+      </li>
+    </ul>
+  </div>
+
+  <h2>The view from 13 years of payments product experience</h2>
+
+  <div class="dark-feature-box" style="text-align: left">
+    <h3>What PSD3 + PSR means for how payment products get built</h3>
+    <p>
+      I have been building payment products since before PSD2 was
+      enforcement-ready. The shift from PSD2 to PSD3 + PSR feels qualitatively
+      different from the shift from PSD1 to PSD2. PSD2 changed the market
+      structure — who could access banking infrastructure.
+      <strong>PSR changes the operating model</strong> — how every participant
+      must behave, uniformly, with no national variation to exploit or hide
+      behind.
+    </p>
+    <p>
+      The most significant change for product teams is not the headline fraud
+      rules or SCA flexibility. It is the fraud data sharing framework. For the
+      first time, PSPs will be required to share fraud intelligence through a
+      regulated platform. That shared intelligence — combined with ISO 20022's
+      richer transaction data and AI-driven fraud orchestration — means the
+      fraud detection arms race is about to get significantly more
+      sophisticated.
+    </p>
+    <p>
+      The PSR's permission dashboard requirement is similarly underestimated.
+      <strong
+        >The first PSP that builds a genuinely excellent, transparent,
+        easy-to-use permission dashboard will have a competitive advantage that
+        compounds as open banking adoption grows.</strong
+      >
+      Regulators are mandating its existence; the market will reward the best
+      implementation of it.
+    </p>
+    <p>
+      And the timeline is not generous. With EBA technical standards expected
+      throughout 2026–2027 and full applicability from H2 2027, payment product
+      teams have roughly 18 months from today to reach a state of readiness.
+      That is not a lot of runway for the structural engineering this framework
+      requires.
+    </p>
+  </div>
+
+  <div class="pullquote">
+    <p>
+      PSD3 + PSR is not evolution for evolution's sake. It is a regulatory
+      response to a payments market that grew 30% in four years, saw APP fraud
+      become the dominant fraud typology, and produced open banking APIs that
+      technically comply while practically failing. The direction is clear. The
+      only question is whether you are building toward it — or waiting to be
+      pulled.
+    </p>
+    <cite>— Soma Bhagat, Payments Product Expert | Payment Strategy Blog</cite>
+  </div>
+
+  <div class="ref-box">
+    <div class="ref-label">References &amp; further reading</div>
+    <ul class="ref-list">
+      <li data-n="1">
+        European Commission (2023). Proposal for PSD3 — COM(2023) 366 final.
+      </li>
+      <li data-n="2">
+        European Commission (2023). Proposal for PSR — COM(2023) 367 final.
+      </li>
+      <li data-n="3">
+        Hogan Lovells (November 2025). Final Texts for PSD3 and PSR Awaited.
+        hoganlovells.com.
+      </li>
+      <li data-n="4">
+        Norton Rose Fulbright (2026). PSD3 and PSR: From Provisional Agreement
+        to 2026 Readiness. nortonrosefulbright.com.
+      </li>
+      <li data-n="5">
+        Linklaters Financial Regulation (November 2025). PSD3 Breakthrough: EU
+        Legislators Agree Reforms. financialregulation.linklaters.com.
+      </li>
+      <li data-n="6">
+        DLA Piper (March 2026). PSD3 and PSR: Proposed Reforms to the EU
+        Payments Framework. dlapiper.com.
+      </li>
+      <li data-n="7">
+        Worldline (March 2026). The Scope and Timeline Are Locked In for PSD3
+        and PSR. worldline.com.
+      </li>
+      <li data-n="8">
+        OneSpan (December 2025). PSD3 and PSR Update: Fraud Detection and SCA.
+        onespan.com.
+      </li>
+      <li data-n="9">
+        Flagright (January 2026). Impact of PSD3 and PSR on Payment Processors.
+        flagright.com.
+      </li>
+      <li data-n="10">
+        Nordea (2024). What Are PSD3 and PSR? nordea.com/open-banking.
+      </li>
+      <li data-n="11">
+        EBA (September 2025 update). PSD3/PSR Impacts Report. eba.europa.eu.
+      </li>
+    </ul>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Note:</strong> PSD3 and PSR are based on the provisional political
+    agreement of November 2025. Final texts had not been published in the
+    Official Journal as of the date of writing. Timelines, technical standards,
+    and specific provisions may change during the technical trilogue process.
+    This post reflects the author's professional analysis and should not be
+    construed as legal advice.
+  </div>
+
+  <div class="read-next" style="margin-top: 2rem">
+    <strong>Read next in this series →</strong> Return to the overview:
+    <a href="./6_PSD1_PSD2_PSD3.html"><em>PSD1, PSD2, PSD3: 15 Years of European Payment Regulation Explained</em></a>
+    — or read the separate post:
+    <em>PSD2, SCA, and the AI Agent Revolution.</em>
+  </div>
+</article>
+
+      <nav class="article-bottom-nav" aria-label="Article navigation">
+          <a class="post-nav-card prev" href="./8-PSD2.html">
+            <span class="post-nav-label">&larr; Previous Blog</span>
+            <span class="post-nav-title">PSD2, SCA, and the AI Agent Revolution: Navigating Europe's Regulatory Bedrock</span>
+          </a>
+          <a class="post-nav-card next" href="./10-Swiss_Payments_Stack.html">
+            <span class="post-nav-label">Next Blog &rarr;</span>
+            <span class="post-nav-title">The Swiss Payments Stack Every Fintech Professional Must Understand</span>
+          </a>
+      </nav>
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div>
+          <p class="footer-brand">Soma Bhagat</p>
+          <p class="footer-note">Payments Product Expert</p>
+        </div>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="../allblogs.html">Blogs</a>
+          <a href="../about.html">About</a>
+          <a href="mailto:bhagatsoma@gmail.com">Contact</a>
+          <span class="footer-social" aria-label="Profiles">
+            <a
+              class="social-icon-link"
+              href="https://www.linkedin.com/in/soma-bhagat/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="4" fill="#0A66C2" />
+                <path
+                  fill="#ffffff"
+                  d="M7.5 9.5H5v9h2.5v-9zM6.25 5.25a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM19 13.1c0-2.4-1.3-3.85-3.4-3.85-1.55 0-2.3.85-2.65 1.45V9.5H10.5v9H13v-4.7c0-1.25.25-2.45 1.8-2.45 1.5 0 1.7 1.4 1.7 2.55v4.6H19v-5.4z"
+                />
+              </svg>
+            </a>
+            <a
+              class="social-icon-link"
+              href="https://www.freelance.de/freelancer/soma_bhagat"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Freelance.de"
+              title="Freelance.de"
+            >
+              <img src="../assets/images/icons/freelancede.svg" alt="Freelance.de" />
+            </a>
+            <a
+              class="social-icon-link"
+              href="https://www.xing.com/profile/Soma_Bhagat/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="XING"
+              title="XING"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#006567" d="M4.2 7.2h3.3l2.2 3.8-3.1 5.3H3.3l3.1-5.3-2.2-3.8z" />
+                <path fill="#B0D200" d="M14.7 3h3.6l-5.6 9.8L17 21h-3.6l-4.3-8.2L14.7 3z" />
+              </svg>
+            </a>
+            <a
+              class="social-icon-link"
+              href="https://github.com/somabhagat"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#181717"
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"
+                />
+              </svg>
+            </a>
+          </span>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  new Chart(document.getElementById("fraudChart"), {
+    type: "bar",
+    data: {
+      labels: [
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025 (est)",
+      ],
+      datasets: [
+        {
+          label: "APP / Credit Transfer fraud (€bn)",
+          data: [0.8, 1.0, 1.2, 1.4, 1.7, 2.0, 2.3, 2.5, 2.7],
+          backgroundColor: "#185fa5",
+          borderRadius: 3,
+        },
+        {
+          label: "Card fraud (€bn)",
+          data: [1.8, 1.9, 1.8, 1.5, 1.4, 1.3, 1.3, 1.3, 1.3],
+          backgroundColor: "#e24b4a",
+          borderRadius: 3,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { color: "#767676", font: { size: 12 } },
+        },
+        y: {
+          grid: { color: "rgba(0,0,0,0.05)" },
+          ticks: {
+            color: "#767676",
+            font: { size: 12 },
+            callback: (v) => "€" + v + "bn",
+          },
+        },
+      },
+    },
+  });
+
+  new Chart(document.getElementById("investChart"), {
+    type: "bar",
+    indexAxis: "y",
+    data: {
+      labels: [
+        "Confirmation of Payee",
+        "Fraud data sharing platform",
+        "SCA redesign",
+        "API performance infra",
+        "Instant payment risk controls",
+        "Permission dashboard",
+        "MIT exemption flows",
+        "Direct system access",
+        "EMI licence migration",
+      ],
+      datasets: [
+        {
+          data: [9.5, 9, 8.5, 8, 7.5, 7.5, 7, 6, 6.5],
+          backgroundColor: "#185fa5",
+          borderRadius: 3,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: {
+          grid: { color: "rgba(0,0,0,0.05)" },
+          ticks: { color: "#767676", font: { size: 11 } },
+          min: 0,
+          max: 10,
+        },
+        y: {
+          grid: { display: false },
+          ticks: { color: "#767676", font: { size: 11 } },
+        },
+      },
+    },
+  });
+</script>
+  </body>
+</html>

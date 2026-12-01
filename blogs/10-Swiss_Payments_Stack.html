@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Swiss Payments Stack Every Fintech Professional Must Understand — Soma Bhagat</title>
+    <meta name="description" content="Switzerland is not just a smaller version of the EU payments market. It is a distinct, sophisticated, and often misunderstood ecosystem — with its own clearing infrastructure, its own mobile payment standard, its own invoicing format, and its own approach to open banking. Here is the definitive technical breakdown." />
+    <meta property="og:title" content="The Swiss Payments Stack Every Fintech Professional Must Understand — Soma Bhagat" />
+    <meta property="og:description" content="Switzerland is not just a smaller version of the EU payments market. It is a distinct, sophisticated, and often misunderstood ecosystem — with its own clearing infrastructure, its own mobile payment standard, its own invoicing format, and its own approach to open banking. Here is the definitive technical breakdown." />
+    <meta property="og:type" content="article" />
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
+    <link rel="stylesheet" href="../assets/css/master.css" />
+    <link rel="stylesheet" href="../assets/css/article.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="site-brand" href="../index.html">
+          <span class="site-brand-name">Soma Bhagat</span>
+        </a>
+        <div class="site-nav-group">
+          <nav class="site-nav" aria-label="Primary">
+            <a href="../index.html">Home</a>
+            <a href="../allblogs.html" class="is-active">Blogs</a>
+            <a href="../about.html">About</a>
+            <a href="mailto:bhagatsoma@gmail.com">Contact</a>
+          </nav>
+          <div class="nav-social" aria-label="Social profiles">
+            <a
+              class="social-icon-link"
+              href="https://www.linkedin.com/in/soma-bhagat/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="4" fill="#0A66C2" />
+                <path
+                  fill="#ffffff"
+                  d="M7.5 9.5H5v9h2.5v-9zM6.25 5.25a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM19 13.1c0-2.4-1.3-3.85-3.4-3.85-1.55 0-2.3.85-2.65 1.45V9.5H10.5v9H13v-4.7c0-1.25.25-2.45 1.8-2.45 1.5 0 1.7 1.4 1.7 2.55v4.6H19v-5.4z"
+                />
+              </svg>
+            </a>
+            <a
+              class="social-icon-link"
+              href="https://www.freelance.de/freelancer/soma_bhagat"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Freelance.de"
+              title="Freelance.de"
+            >
+              <img src="../assets/images/icons/freelancede.svg" alt="Freelance.de" />
+            </a>
+            <a
+              class="social-icon-link"
+              href="https://www.xing.com/profile/Soma_Bhagat/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="XING"
+              title="XING"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#006567" d="M4.2 7.2h3.3l2.2 3.8-3.1 5.3H3.3l3.1-5.3-2.2-3.8z" />
+                <path fill="#B0D200" d="M14.7 3h3.6l-5.6 9.8L17 21h-3.6l-4.3-8.2L14.7 3z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="article-shell">
+      <div class="article-topbar">
+        <a class="back-link" href="../allblogs.html">&larr; Back to all blogs</a>
+        <span class="article-author-chip">Rails & Infrastructure</span>
+      </div>
+
+      <article class="blog-wrap theme-teal">
+  <div class="blog-tag">Swiss Payments · Technical Deep Dive</div>
+  <h1 class="blog-title">
+    <span>The Swiss Payments Stack</span> Every Fintech Professional Must
+    Understand
+  </h1>
+  <p class="blog-standfirst">
+    Switzerland is not just a smaller version of the EU payments market. It is a
+    distinct, sophisticated, and often misunderstood ecosystem — with its own
+    clearing infrastructure, its own mobile payment standard, its own invoicing
+    format, and its own approach to open banking. Here is the definitive
+    technical breakdown.
+  </p>
+
+  <div class="blog-byline">
+    <span>Swiss Payments · Technical Deep Dive</span>
+    <div class="blog-byline-dot"></div>
+    <span>10 min read</span>
+  </div>
+
+  <p>
+    After working across payment infrastructure at Mastercard, Wirecard, and
+    Payoneer — and building products that operated across the DACH region — I
+    have learned that Switzerland is the market that punishes assumptions most
+    severely. Assume it behaves like Germany and you will build the wrong
+    product. Assume SEPA rules apply uniformly and your validation engine will
+    reject legitimate transactions. Assume TWINT is just another mobile wallet
+    and you will lose e-commerce merchants to competitors who understand it is
+    actually the dominant payment method in the country.
+  </p>
+
+  <p>
+    Switzerland is a non-EU member state with its own central bank, its own
+    currency, its own clearing infrastructure, and its own regulatory
+    philosophy. It participates in SEPA but on its own terms. It has adopted ISO
+    20022 earlier and more comprehensively than most EU member states. And it
+    has built a mobile payment ecosystem that has achieved the kind of market
+    dominance that most payment networks can only dream of.
+  </p>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-val">95<span>%</span></div>
+      <div class="stat-lbl">
+        Swiss retail payments covered by SIC5 instant capability since August
+        2024
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">6<span>M+</span></div>
+      <div class="stat-lbl">
+        Active TWINT users — over two-thirds of the Swiss population
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">1.4<span>bn</span></div>
+      <div class="stat-lbl">
+        Projected Swiss real-time transactions by 2027 (29% CAGR)
+      </div>
+    </div>
+  </div>
+
+  <h2>The Swiss clearing architecture: SIC vs TARGET2</h2>
+  <p class="section-intro">
+    The first thing every payment professional needs to understand is that
+    Switzerland's clearing infrastructure is structurally different from the
+    Eurozone — not just in currency, but in design philosophy.
+  </p>
+
+  <p>
+    In the Eurozone, interbank clearing is split:
+    <strong>TARGET2</strong> handles large-value and interbank settlements,
+    while separate systems handle retail payments (SEPA Credit Transfer, SEPA
+    Direct Debit). Switzerland does something elegantly different.
+    <strong>SIC</strong>, operated by SIX Interbank Clearing AG on behalf of the
+    SNB, handles <em>both</em> large-value interbank payments <em>and</em> the
+    entire retail payment mass market in a single unified system. This hybrid
+    character avoids the fragmentation and reconciliation complexity of parallel
+    clearing rails.
+  </p>
+
+  <div class="sys-grid">
+    <div class="sys-card sic">
+      <div class="sys-badge sg">SIC (Switzerland)</div>
+      <div class="sys-sub">Operated by SIX for SNB · CHF primary</div>
+      <ul class="sys-list">
+        <li>Handles BOTH large-value AND retail payments</li>
+        <li>Single unified clearing system — no parallel rails</li>
+        <li>Operated by SIX Interbank Clearing AG for SNB</li>
+        <li>Primary currency: CHF (also handles EUR via SEPA)</li>
+        <li>SIC5: ISO 20022 native, instant payments &lt;10 seconds</li>
+        <li>24/7/365 since August 2024</li>
+        <li>Covers Switzerland and Liechtenstein</li>
+        <li>No EU regulatory mandate — market-driven evolution</li>
+      </ul>
+    </div>
+    <div class="sys-card t2">
+      <div class="sys-badge eu">TARGET2 (Eurozone)</div>
+      <div class="sys-sub">
+        Operated by ECB / national central banks · EUR only
+      </div>
+      <ul class="sys-list">
+        <li>Large-value and interbank settlements ONLY</li>
+        <li>Retail payments via separate SEPA infrastructure</li>
+        <li>Operated by Eurosystem (ECB + NCBs)</li>
+        <li>Exclusive EUR currency</li>
+        <li>RTGS: Real-Time Gross Settlement</li>
+        <li>Migrating to T2 (consolidated) — ISO 20022</li>
+        <li>Covers 20 Eurozone + additional EEA states</li>
+        <li>PSD2 / PSR regulatory mandate</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin: 2rem 0">
+    <div
+      style="
+        display: flex;
+        gap: 16px;
+        margin-bottom: 10px;
+        font-size: 12px;
+        color: #767676;
+        flex-wrap: wrap;
+      "
+    >
+      <span style="display: flex; align-items: center; gap: 4px"
+        ><span
+          style="
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            background: #0f6e56;
+            display: inline-block;
+          "
+        ></span
+        >SIC (Switzerland)</span
+      >
+      <span style="display: flex; align-items: center; gap: 4px"
+        ><span
+          style="
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            background: #185fa5;
+            display: inline-block;
+          "
+        ></span
+        >TARGET2 (Eurozone)</span
+      >
+    </div>
+    <div style="position: relative; width: 100%; height: 260px">
+      <canvas id="sysChart"></canvas>
+    </div>
+    <div
+      style="
+        font-size: 10px;
+        color: #aaa;
+        text-align: center;
+        margin-top: 8px;
+        font-style: italic;
+      "
+    >
+      Capability comparison across key dimensions (indicative score 0–10). SIC's
+      unified architecture and early ISO 20022 adoption gives it structural
+      advantages.
+    </div>
+  </div>
+
+  <h2>SIC5: Switzerland's instant payment infrastructure</h2>
+
+  <p>
+    SIC5 is the fifth generation of the SIC infrastructure, fundamentally
+    upgraded to enable true instant payments built natively on ISO 20022. The
+    rollout follows a mandatory phased schedule:
+  </p>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <strong>November 17, 2023 — SIC5 platform launched (Phase 1)</strong>
+        <p>
+          The technical infrastructure went live. The fifth-generation SIC
+          platform, developed by SIX and the SNB, was activated with the
+          necessary foundations for immediate payment processing. This phase was
+          about infrastructure readiness, not yet widespread bank connectivity.
+        </p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <strong
+          >August 20, 2024 — Mandatory instant payment acceptance (Phase
+          2)</strong
+        >
+        <p>
+          The SNB mandated that all SIC participants processing more than
+          500,000 incoming customer payments in 2020 must accept instant
+          payments. Over 100 financial institutions covering more than 95% of
+          Swiss retail payment volume.
+          <strong
+            >For any PSP building Swiss products, this is the effective go-live
+            date for instant payment capability.</strong
+          >
+        </p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <strong>End of 2026 — Universal participation required</strong>
+        <p>
+          All remaining SIC participants active in retail payments must be
+          capable of processing instant payments. From a product design
+          perspective: by end of 2026, assume instant payment availability as a
+          baseline for any Swiss payment flow — do not design around batch
+          processing exceptions.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="diagram-wrap">
+    <div class="diagram-title">
+      SIC5 Instant Payment Flow — Technical Architecture
+    </div>
+    <div class="lane">
+      <div class="lane-label">Initiation</div>
+      <div class="lane-content" style="gap: 8px">
+        <div class="dnode dnode-gray" style="min-width: 100px">
+          <div class="dnode-title">Payer app/bank</div>
+          <div class="dnode-sub">ISO 20022 pacs.008</div>
+        </div>
+        <div class="darrow">→</div>
+        <div class="dnode dnode-green" style="min-width: 110px">
+          <div class="dnode-title">Sending bank</div>
+          <div class="dnode-sub">AML / sanctions screen</div>
+        </div>
+        <div class="darrow">→</div>
+        <div class="dnode dnode-green" style="min-width: 110px">
+          <div class="dnode-title">SIC5 platform</div>
+          <div class="dnode-sub">SIX / SNB infra</div>
+        </div>
+      </div>
+    </div>
+    <div class="lane">
+      <div class="lane-label">Clearing</div>
+      <div class="lane-content" style="gap: 8px; justify-content: center">
+        <div class="dnode dnode-green" style="min-width: 120px">
+          <div class="dnode-title">SNB reserves</div>
+          <div class="dnode-sub">Settlement &lt;1 second</div>
+        </div>
+        <div class="darrow">→</div>
+        <div class="dnode dnode-amber" style="min-width: 140px">
+          <div class="dnode-title">Validation + fraud filter</div>
+          <div class="dnode-sub">&lt;10 sec total budget</div>
+        </div>
+        <div class="darrow">→</div>
+        <div class="dnode dnode-green" style="min-width: 120px">
+          <div class="dnode-title">pacs.002 confirm</div>
+          <div class="dnode-sub">Final &amp; irrevocable</div>
+        </div>
+      </div>
+    </div>
+    <div class="lane" style="border-bottom: none">
+      <div class="lane-label">Credit</div>
+      <div class="lane-content" style="gap: 8px">
+        <div class="dnode dnode-green" style="min-width: 110px">
+          <div class="dnode-title">Receiving bank</div>
+          <div class="dnode-sub">camt.054 credit</div>
+        </div>
+        <div class="darrow">→</div>
+        <div class="dnode dnode-gray" style="min-width: 110px">
+          <div class="dnode-title">Payee account</div>
+          <div class="dnode-sub">Funds immediately available</div>
+        </div>
+        <div style="flex: 1"></div>
+        <div class="dnode dnode-amber" style="min-width: 130px">
+          <div class="dnode-title">AMLA compliance</div>
+          <div class="dnode-sub">Real-time screening req'd</div>
+        </div>
+      </div>
+    </div>
+    <div class="diagram-legend">
+      <div class="dlegend-item">
+        <div class="dlegend-dot" style="background: #888780"></div>
+        Customer endpoints
+      </div>
+      <div class="dlegend-item">
+        <div class="dlegend-dot" style="background: #0f6e56"></div>
+        SIC5 infrastructure
+      </div>
+      <div class="dlegend-item">
+        <div class="dlegend-dot" style="background: #854f0b"></div>
+        Compliance requirements
+      </div>
+    </div>
+    <div class="diagram-source">
+      Source: SIX Group SIC5 technical documentation; SNB instant payment
+      guidelines; ISO 20022 pacs message family
+    </div>
+  </div>
+
+  <h2>The QR-Rechnung: Switzerland's invoicing revolution</h2>
+  <p class="section-intro">
+    If you are building any product in Switzerland that touches invoicing,
+    billing, AP, or payment initiation, the QR-Rechnung is not optional
+    knowledge. It is the payment format.
+  </p>
+
+  <p>
+    Until October 2022, Switzerland used physical payment slips — the red and
+    orange Einzahlungsschein. Both required manual data entry and both are now
+    entirely replaced by the <strong>QR-Rechnung (QR-bill)</strong>, which
+    encodes all payment information in a standardised QR code that can be
+    scanned directly from paper or digital invoices.
+  </p>
+
+  <div class="network-grid">
+    <div class="network-card">
+      <div class="network-icon">📱</div>
+      <div>
+        <strong>QR-IBAN — not your standard IBAN</strong>
+        <p>
+          The QR-Rechnung uses a special QR-IBAN rather than a standard IBAN. It
+          begins with the characters 30 in positions 5–6 (e.g. CH44 3099 9123
+          0008 8901 2) and
+          <strong
+            >must be used exclusively with a QR-Reference (QR-Referenz).</strong
+          >
+          A standard IBAN cannot be paired with a QR-Reference, and a QR-IBAN
+          cannot be used without one. Getting this pairing wrong causes payment
+          processing failures at the bank validation layer — the most common
+          integration error for cross-border systems handling Swiss invoices.
+        </p>
+      </div>
+    </div>
+    <div class="network-card">
+      <div class="network-icon">🔢</div>
+      <div>
+        <strong>QR-Referenz — the 27-digit structured reference</strong>
+        <p>
+          The QR-Referenz is a 27-digit numeric reference replacing the old ESR
+          reference. The 27th digit is a check digit calculated using Modulo 10
+          recursive. For any system parsing Swiss QR-bills, correctly reading
+          and validating this reference is critical. The reference must be
+          mapped to the structured <code>&lt;RmtInf&gt;&lt;Strd&gt;</code> field
+          in ISO 20022 messages — not the unstructured field — for automatic
+          creditor reconciliation.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-label">
+      QR-Rechnung — key data fields in the QR code payload (SIX QR-bill
+      standard)
+    </div>
+    <pre>
+SPC                          // Swiss Payments Code header
+0200                         // Version
+1                            // Coding Type (UTF-8)
+CH44 3099 9123 0008 8901 2  // QR-IBAN (30 in positions 5-6)
+S                            // Address type: S = structured
+Supplier GmbH                // Creditor name
+Bahnhofstrasse 1
+8001                         // Postal code
+Zürich
+CH                           // Country
+                             // Ultimate creditor (6 blank lines if absent)
+125.00                       // Amount
+CHF                          // Currency
+S                            // Debtor address type: S = structured
+Max Muster                   // Debtor name
+Hauptstrasse 5
+3000
+Bern
+CH
+QRR                          // Reference type: QR-Referenz
+21 00000 00003 13947 14300 09017  // 27-digit QR-Referenz (Modulo 10 check digit)
+Rechnungsnummer 9876         // Unstructured message (optional)
+EPD                          // End of payment data</pre
+    >
+  </div>
+
+  <div class="warn-box">
+    <div class="warn-label">
+      Common integration failure: QR-IBAN / reference mismatch
+    </div>
+    <p>
+      A frequent error in cross-border systems: receiving a QR-Referenz from an
+      invoice parser and attempting to use it with a standard IBAN. The payment
+      will be rejected at the Swiss bank's validation layer. Equally common:
+      routing a payment to a QR-IBAN without the QR-Referenz — the creditor's
+      system fails to auto-reconcile and routes the payment to a suspense
+      account for manual processing. Validate both elements together, always.
+    </p>
+  </div>
+
+  <div class="network-grid">
+    <div class="network-card">
+      <div class="network-icon">🔍</div>
+      <div class="network-content">
+        <p style="margin: 0; line-height: 1.6; display: block">
+          <strong style="display: block; margin-bottom: 4px"
+            >The "30" Signal: Instant QR-IBAN Detection</strong
+          >
+          In a standard Swiss IBAN, positions 5–6 identify the bank (e.g., 31
+          for UBS). In a
+          <strong style="display: inline; color: #0f0f0f">QR-IBAN</strong>,
+          these positions are always
+          <strong style="display: inline; color: #0f0f0f">30</strong>. This is a
+          reserved range (30000–31999) allocated by SIX Group. Checking
+          <code>IBAN[4:6] == "30"</code> is the fastest way to trigger your
+          validation logic: if true, a 27-digit QR-Referenz is mandatory.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-block">
+    <div class="code-label">Developer Logic: QR-IBAN Validation (Python)</div>
+    <pre>
+if iban[4:6] == "30":
+    # Logic: This is a QR-IBAN
+    # 1. Require QR-Referenz (27 digits)
+    # 2. Validate Modulo 10 recursive check digit
+    # 3. Map to &lt;RmtInf&gt;&lt;Strd&gt; in ISO 20022
+else:
+    # Logic: Standard IBAN
+    # Normal payment processing</pre
+    >
+  </div>
+
+  <div class="warn-box">
+    <div class="warn-label">The Lock & Key Rule: Pairing Enforcement</div>
+    <p>
+      A QR-IBAN and QR-Referenz are a matched pair.
+      <strong
+        >A standard IBAN cannot be paired with a QR-Referenz, and a QR-IBAN
+        cannot be used without one.</strong
+      >
+      If you send a payment to a QR-IBAN without the 27-digit reference, the
+      creditor's ERP cannot auto-reconcile. The payment lands in a "suspense
+      account," requiring manual intervention and often triggering unnecessary
+      late payment notices to the payer.
+    </p>
+  </div>
+
+  <h2>TWINT: why it is not just a mobile wallet</h2>
+
+  <div class="dark-feature-box" style="text-align: left">
+    <h3>
+      TWINT — the payment standard that non-Swiss PSPs systematically
+      underestimate
+    </h3>
+    <p>
+      TWINT is not Switzerland's version of PayPal or Apple Pay. It is a
+      bank-owned, account-linked, nationally coordinated mobile payment
+      infrastructure that has achieved coverage that commercial payment schemes
+      cannot typically reach through market competition alone.
+    </p>
+    <p>
+      <strong>Market penetration:</strong> Over 6 million active users — more
+      than two-thirds of the Swiss population. Over 80% of physical stores and
+      84% of online shops accept TWINT. It operates exclusively in CHF,
+      exclusively within Switzerland, and payments go directly from bank account
+      to bank account — no card rails, no credit extension, no float.
+    </p>
+    <p>
+      <strong>Why this matters for PSPs:</strong> In Swiss e-commerce, TWINT
+      integration is often more commercially critical than accepting Visa or
+      Mastercard. A merchant without TWINT is excluding more than two-thirds of
+      Swiss consumers from their preferred payment method. For any PSP building
+      a Swiss product, TWINT is not a nice-to-have — it is table stakes.
+    </p>
+    <p>
+      <strong>SIC5 and TWINT coexistence:</strong> SIC5 does not replace TWINT —
+      it complements it. TWINT remains the consumer-facing mobile payment
+      experience. SIC5 enables new use cases: higher-value instant transfers,
+      Request-to-Pay, and automated business payment flows that TWINT's CHF
+      5,000 limit and consumer focus do not address. Until August 2024, TWINT
+      was Switzerland's only "instant" option — but it operated via advance
+      credit (banks pre-financing the experience and netting out later through
+      SIC). SIC5 provides true final settlement in under 10 seconds.
+    </p>
+  </div>
+
+  <div style="margin: 2rem 0">
+    <div
+      style="
+        display: flex;
+        gap: 16px;
+        margin-bottom: 10px;
+        font-size: 12px;
+        color: #767676;
+        flex-wrap: wrap;
+      "
+    >
+      <span style="display: flex; align-items: center; gap: 4px"
+        ><span
+          style="
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            background: #0f6e56;
+            display: inline-block;
+          "
+        ></span
+        >Online shop acceptance (%)</span
+      >
+      <span style="display: flex; align-items: center; gap: 4px"
+        ><span
+          style="
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            background: #5dcaa5;
+            display: inline-block;
+          "
+        ></span
+        >Physical store acceptance (%)</span
+      >
+    </div>
+    <div style="position: relative; width: 100%; height: 260px">
+      <canvas id="methodChart"></canvas>
+    </div>
+    <div
+      style="
+        font-size: 10px;
+        color: #aaa;
+        text-align: center;
+        margin-top: 8px;
+        font-style: italic;
+      "
+    >
+      Source: Atlar, SIX Group, industry reports 2024–2025.
+    </div>
+  </div>
+
+  <h2>Swiss SEPA: the "Swiss Finish" validation rules</h2>
+  <p class="section-intro">
+    Switzerland participates in SEPA — but as a non-EU, non-EEA member state.
+    This creates specific validation requirements that catch every cross-border
+    payment system that has not explicitly handled them.
+  </p>
+
+  <table class="comp-table">
+    <tr>
+      <th>Validation dimension</th>
+      <th>EU-to-EU SEPA</th>
+      <th>EU-to-Switzerland (Swiss Finish)</th>
+    </tr>
+    <tr>
+      <td>BIC requirement</td>
+      <td>
+        <span class="tag-eu">IBAN-only</span> — BIC not required within SEPA
+        zone since 2016
+      </td>
+      <td>
+        <span class="tag-ch">BIC mandatory</span> — Switzerland is non-EEA. BIC
+        (SWIFT code) required for payment routing
+      </td>
+    </tr>
+    <tr>
+      <td>Debtor address</td>
+      <td>IBAN + name sufficient in most cases</td>
+      <td>
+        <span class="tag-ch">Full physical address</span> required by many Swiss
+        banks for AML. Missing address → manual review or rejection
+      </td>
+    </tr>
+    <tr>
+      <td>Currency handling</td>
+      <td>EUR throughout — no conversion needed</td>
+      <td>
+        SEPA technical transfer in EUR;
+        <span class="tag-ch">conversion to CHF</span> required if payee account
+        is CHF-only. Validation fails if CHF account presented for EUR credit
+      </td>
+    </tr>
+    <tr>
+      <td>Remittance reference</td>
+      <td>
+        Unstructured <code>&lt;Ustrd&gt;</code> or SEPA creditor ref (ISO 11649)
+      </td>
+      <td>
+        <span class="tag-ch">QR-Referenz / SCOR</span> required for
+        auto-reconciliation. Must be mapped to
+        <code>&lt;RmtInf&gt;&lt;Strd&gt;</code>. Failure → suspense account
+      </td>
+    </tr>
+    <tr>
+      <td>Account identifier</td>
+      <td>Standard IBAN</td>
+      <td>
+        Standard IBAN for credit transfers;
+        <span class="tag-ch">QR-IBAN</span> (30 in positions 5–6) for QR-bill
+        payments only. Cannot be used interchangeably
+      </td>
+    </tr>
+    <tr>
+      <td>AML / sanctions screening</td>
+      <td>Standard EU screening requirements</td>
+      <td>
+        <span class="tag-ch">AMLA (Swiss)</span> + EU screening. Non-EU origin
+        may trigger enhanced due diligence at receiving bank
+      </td>
+    </tr>
+    <tr>
+      <td>Charge arrangement</td>
+      <td>SHA (shared charges) standard for SEPA</td>
+      <td>
+        SHA preferred but OUR/BEN required in some corridors. Mis-coded charge
+        arrangement can cause deduction from principal
+      </td>
+    </tr>
+  </table>
+
+  <div class="code-block">
+    <div class="code-label">
+      ISO 20022 pacs.008 — EU-to-Switzerland: correct field mapping for
+      auto-reconciliation
+    </div>
+    <pre>
+&lt;CdtTrfTxInf&gt;
+  &lt;IntrBkSttlmAmt Ccy="EUR"&gt;1000.00&lt;/IntrBkSttlmAmt&gt;
+  &lt;Dbtr&gt;
+    &lt;Nm&gt;Soma Bhagat&lt;/Nm&gt;
+    &lt;PstlAdr&gt;                           &lt;!-- MANDATORY for Swiss banks --&gt;
+      &lt;StrtNm&gt;Leopoldstrasse&lt;/StrtNm&gt;
+      &lt;BldgNb&gt;5&lt;/BldgNb&gt;
+      &lt;PstCd&gt;80802&lt;/PstCd&gt;
+      &lt;TwnNm&gt;Munich&lt;/TwnNm&gt;
+      &lt;Ctry&gt;DE&lt;/Ctry&gt;
+    &lt;/PstlAdr&gt;
+  &lt;/Dbtr&gt;
+  &lt;DbtrAgt&gt;
+    &lt;FinInstnId&gt;
+      &lt;BICFI&gt;COBADEFFXXX&lt;/BICFI&gt;     &lt;!-- BIC MANDATORY for non-EEA --&gt;
+    &lt;/FinInstnId&gt;
+  &lt;/DbtrAgt&gt;
+  &lt;CdtrAgt&gt;
+    &lt;FinInstnId&gt;
+      &lt;BICFI&gt;UBSWCHZH80A&lt;/BICFI&gt;     &lt;!-- Swiss receiving bank BIC --&gt;
+    &lt;/FinInstnId&gt;
+  &lt;/CdtrAgt&gt;
+  &lt;CdtrAcct&gt;
+    &lt;Id&gt;&lt;IBAN&gt;CH44 3099 9123 0008 8901 2&lt;/IBAN&gt;&lt;/Id&gt;
+  &lt;/CdtrAcct&gt;
+  &lt;RmtInf&gt;
+    &lt;Strd&gt;                              &lt;!-- Structured: mandatory for QR-Referenz --&gt;
+      &lt;CdtrRefInf&gt;
+        &lt;Tp&gt;&lt;CdOrPrtry&gt;&lt;Cd&gt;SCOR&lt;/Cd&gt;&lt;/CdOrPrtry&gt;&lt;/Tp&gt;
+        &lt;Ref&gt;210000000031394714300009017&lt;/Ref&gt;  &lt;!-- 27-digit QR-Referenz --&gt;
+      &lt;/CdtrRefInf&gt;
+    &lt;/Strd&gt;
+  &lt;/RmtInf&gt;
+&lt;/CdtTrfTxInf&gt;</pre
+    >
+  </div>
+
+  <h2>Open banking: the Swiss way (der Schweizer Weg)</h2>
+
+  <p>
+    Switzerland has no PSD2 equivalent. There is no legal mandate for banks to
+    provide API access to third parties. Instead, Switzerland operates a
+    <em>marktwirtschaftlicher Ansatz</em> — a market-driven approach where banks
+    open their APIs voluntarily, driven by commercial incentives rather than
+    regulatory compulsion.
+  </p>
+
+  <div class="network-grid">
+    <div class="network-card">
+      <div class="network-icon">🔗</div>
+      <div>
+        <strong>b.Link (SIX Group)</strong>
+        <p>
+          SIX Group's open banking platform provides standardised API access to
+          Swiss bank accounts. b.Link acts as an aggregator — a PSP or fintech
+          connects once and gains access to participating banks. Coverage is
+          growing but voluntary. Technical standard: OpenAPI / REST with OAuth
+          2.0 authentication. Participation gaps exist for certain institutions.
+        </p>
+      </div>
+    </div>
+    <div class="network-card">
+      <div class="network-icon">🔌</div>
+      <div>
+        <strong>Common API (SFTI)</strong>
+        <p>
+          The Swiss Fintech Innovations association has developed a Common API
+          specification to standardise the interface between Swiss banks and
+          third-party providers. Like b.Link, participation is voluntary. The
+          Common API covers account information access and payment initiation —
+          the core AISP and PISP functions that PSD2 mandated in the EU — but
+          without the legal enforcement mechanism.
+        </p>
+      </div>
+    </div>
+    <div class="network-card">
+      <div class="network-icon">🔒</div>
+      <div>
+        <strong
+          >DSG — Swiss data protection (stricter than GDPR in practice)</strong
+        >
+        <p>
+          Switzerland's revised Federal Act on Data Protection (nDSG), in force
+          September 2023, is GDPR-adequate by design. In practice, Swiss
+          financial institutions often interpret data protection requirements
+          more strictly than their EU counterparts — particularly around
+          cross-border data transfers, consent scope, and data subject rights.
+          Any open banking product in Switzerland requires a separate DSG impact
+          assessment — do not assume GDPR equivalence.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">Swiss payments: the product checklist</div>
+    <ul>
+      <li>
+        Validate QR-IBAN and QR-Referenz together — never parse one without the
+        other. Validate the Modulo 10 check digit on the 27-digit reference
+      </li>
+      <li>
+        Include full debtor address for all payments destined for Swiss accounts
+        — IBAN alone triggers manual review at many Swiss banks
+      </li>
+      <li>
+        Include BIC for all payments from non-EEA countries to Switzerland —
+        IBAN-only routing is an EU-internal rule, not applicable to Swiss
+        corridors
+      </li>
+      <li>
+        Map QR-Referenz to structured <code>&lt;RmtInf&gt;&lt;Strd&gt;</code> in
+        ISO 20022 — not the unstructured field — for automatic creditor
+        reconciliation
+      </li>
+      <li>
+        Integrate TWINT for any consumer-facing or merchant-facing Swiss product
+        — it is the dominant mobile payment method, not a secondary option
+      </li>
+      <li>
+        Design for SIC5 instant payment availability by end of 2026 — assume all
+        Swiss bank accounts can receive instant payments; do not design around
+        batch processing assumptions
+      </li>
+      <li>
+        Assess open banking connectivity via b.Link or Common API — not via PSD2
+        TPP mechanisms, which do not apply in Switzerland
+      </li>
+      <li>
+        Conduct a separate DSG (nDSG) assessment for any product handling Swiss
+        personal payment data — do not assume GDPR equivalence at the product
+        design level
+      </li>
+    </ul>
+  </div>
+
+  <div class="pullquote">
+    <p>
+      Switzerland is the market that rewards deep knowledge and punishes
+      assumptions. Every "but it works the same as the EU" turns into a failed
+      payment, a failed integration, or a failed merchant relationship. The
+      Swiss Finish is not bureaucracy — it is the price of operating in one of
+      the world's most sophisticated payment ecosystems.
+    </p>
+    <cite>— Soma Bhagat, Payments Product Expert | Payment Strategy Blog</cite>
+  </div>
+
+  <h2>Technical Deep Dive: Modulo 10 Recursive</h2>
+  <p>
+    The 27th digit of a QR-Referenz is a check digit calculated against the
+    first 26 digits. Unlike a simple Luhn check, Switzerland uses a
+    <strong>recursive</strong> carry table. Each digit's result depends on the
+    carry value of the previous step, ensuring that transposed digits (e.g.,
+    entering 139 as 193) are always caught.
+  </p>
+
+  <div class="code-block">
+    <div class="code-label">Implementation: Swiss QR-Reference Check Digit</div>
+    <pre>
+def qr_check_digit(ref_26):
+    table = [0, 9, 4, 6, 8, 2, 7, 1, 3, 5]
+    carry = 0
+    for digit in ref_26:
+        carry = table[(carry + int(digit)) % 10]
+    return (10 - carry) % 10
+
+# Example Result for ref '...0901': 7</pre
+    >
+  </div>
+
+  <div class="ref-box">
+    <div class="ref-label">References &amp; further reading</div>
+    <ul class="ref-list">
+      <li data-n="1">
+        SIX Group (2024). Instant Payment in Switzerland — SIC5 Technical
+        Documentation. six-group.com.
+      </li>
+      <li data-n="2">
+        Swiss National Bank (2024). Monetary Policy Assessment September 2024.
+        snb.ch.
+      </li>
+      <li data-n="3">
+        SIX Group (2023). Swiss QR-Bill Implementation Guidelines V2.3.
+        six-group.com/dam/qr-bill.
+      </li>
+      <li data-n="4">
+        SIX Interbank Clearing (2024). ISO 20022 Migration — Swiss Payment
+        Standards. iso-payments.ch.
+      </li>
+      <li data-n="5">
+        Atlar (2024). A Guide to Payments in Switzerland. atlar.com.
+      </li>
+      <li data-n="6">
+        CDBF (August 2024). Instant Payments Now Possible in Switzerland.
+        cdbf.ch.
+      </li>
+      <li data-n="7">
+        PYMNTS Intelligence / The Clearing House (2024). The Real-Time Payments
+        World Map. pymnts.com.
+      </li>
+      <li data-n="8">
+        European Payments Council (2024). Digitalisation Trends in the Swiss
+        Payment Landscape. europeanpaymentscouncil.eu.
+      </li>
+      <li data-n="9">
+        Infoguard (2024). SIC5 — What You Need to Know. infoguard.ch.
+      </li>
+      <li data-n="10">
+        Swiss Federal Act on Data Protection (nDSG / DSG), in force September
+        2023. admin.ch.
+      </li>
+      <li data-n="11">
+        SIX Group (2024). b.Link Open Banking Platform.
+        six-group.com/open-banking.
+      </li>
+    </ul>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Note:</strong> Swiss payment standards evolve continuously. SIC5
+    timelines are based on SNB mandates as of early 2026. QR-bill specifications
+    reflect SIX standard v2.3. For production implementation, always consult
+    current SIX Group and SNB documentation. This post reflects the author's
+    professional analysis and should not be construed as legal or compliance
+    advice.
+  </div>
+</article>
+
+      <nav class="article-bottom-nav" aria-label="Article navigation">
+          <a class="post-nav-card prev" href="./9-PSD3.html">
+            <span class="post-nav-label">&larr; Previous Blog</span>
+            <span class="post-nav-title">PSD3 and PSR: The Technical Deep Dive Every Payment Professional Needs to Read</span>
+          </a>
+          <a class="post-nav-card next" href="./11-SEPA.html">
+            <span class="post-nav-label">Next Blog &rarr;</span>
+            <span class="post-nav-title">SEPA Instant & the Mandate for Change</span>
+          </a>
+      </nav>
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <div>
+          <p class="footer-brand">Soma Bhagat</p>
+          <p class="footer-note">Payments Product Expert</p>
+        </div>
+        <div class="footer-links">
+          <a href="../index.html">Home</a>
+          <a href="../allblogs.html">Blogs</a>
+          <a href="../about.html">About</a>
+          <a href="mailto:bhagatsoma@gmail.com">Contact</a>
+          <span class="footer-social" aria-label="Profiles">
+            <a
+              class="social-icon-link"
+              href="https://www.linkedin.com/in/soma-bhagat/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="24" height="24" rx="4" fill="#0A66C2" />
+                <path
+                  fill="#ffffff"
+                  d="M7.5 9.5H5v9h2.5v-9zM6.25 5.25a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM19 13.1c0-2.4-1.3-3.85-3.4-3.85-1.55 0-2.3.85-2.65 1.45V9.5H10.5v9H13v-4.7c0-1.25.25-2.45 1.8-2.45 1.5 0 1.7 1.4 1.7 2.55v4.6H19v-5.4z"
+                />
+              </svg>
+            </a>
+            <a
+              class="social-icon-link"
+              href="https://www.freelance.de/freelancer/soma_bhagat"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Freelance.de"
+              title="Freelance.de"
+            >
+              <img src="../assets/images/icons/freelancede.svg" alt="Freelance.de" />
+            </a>
+            <a
+              class="social-icon-link"
+              href="https://www.xing.com/profile/Soma_Bhagat/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="XING"
+              title="XING"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#006567" d="M4.2 7.2h3.3l2.2 3.8-3.1 5.3H3.3l3.1-5.3-2.2-3.8z" />
+                <path fill="#B0D200" d="M14.7 3h3.6l-5.6 9.8L17 21h-3.6l-4.3-8.2L14.7 3z" />
+              </svg>
+            </a>
+            <a
+              class="social-icon-link"
+              href="https://github.com/somabhagat"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#181717"
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"
+                />
+              </svg>
+            </a>
+          </span>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+  new Chart(document.getElementById("sysChart"), {
+    type: "radar",
+    data: {
+      labels: [
+        "Instant settlement",
+        "Retail + wholesale unified",
+        "ISO 20022 native",
+        "24/7 availability",
+        "Market coverage",
+        "Cross-border reach",
+        "Regulatory mandate",
+      ],
+      datasets: [
+        {
+          label: "SIC",
+          data: [9, 10, 9, 9, 8, 6, 7],
+          borderColor: "#0f6e56",
+          backgroundColor: "rgba(15,110,86,0.12)",
+          borderWidth: 2,
+          pointBackgroundColor: "#0f6e56",
+        },
+        {
+          label: "TARGET2",
+          data: [5, 4, 7, 6, 10, 9, 9],
+          borderColor: "#185fa5",
+          backgroundColor: "rgba(24,95,165,0.12)",
+          borderWidth: 2,
+          pointBackgroundColor: "#185fa5",
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        r: {
+          grid: { color: "rgba(0,0,0,0.08)" },
+          pointLabels: { color: "#767676", font: { size: 11 } },
+          ticks: { display: false },
+          min: 0,
+          max: 10,
+        },
+      },
+    },
+  });
+
+  new Chart(document.getElementById("methodChart"), {
+    type: "bar",
+    data: {
+      labels: [
+        "TWINT",
+        "Credit card",
+        "Debit card",
+        "PayPal",
+        "Invoice/e-bill",
+        "Bank transfer",
+        "SIC5 Instant",
+      ],
+      datasets: [
+        {
+          label: "Online shops (%)",
+          data: [84, 88, 72, 61, 55, 38, 12],
+          backgroundColor: "#0f6e56",
+          borderRadius: 3,
+        },
+        {
+          label: "Physical stores (%)",
+          data: [80, 85, 95, 8, 20, 15, 5],
+          backgroundColor: "#5dcaa5",
+          borderRadius: 3,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { color: "#767676", font: { size: 11 } },
+        },
+        y: {
+          grid: { color: "rgba(0,0,0,0.05)" },
+          ticks: {
+            color: "#767676",
+            font: { size: 12 },
+            callback: (v) => v + "%",
+          },
+          max: 100,
+        },
+      },
+    },
+  });
+</script>
+  </body>
+</html>
