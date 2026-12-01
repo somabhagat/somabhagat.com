@@ -1,0 +1,11 @@
+# Private notes, drafts, and local workspace metadata
+private/
+*.code-workspace
+*.ods
+*session_summary*.md
+*migration_log*.txt
+*toDoBlog*.txt
+*recovery-codes*
+.DS_Store
+Thumbs.db
+desktop.ini
