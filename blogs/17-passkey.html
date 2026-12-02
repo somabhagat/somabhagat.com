@@ -10,70 +10,16 @@
     <meta property="og:type" content="article" />
     <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
     <link rel="stylesheet" href="../assets/css/master.css" />
-    <link rel="stylesheet" href="../assets/css/article.css" />
+    <link rel="stylesheet" href="../assets/css/blog.css" />
+    <script src="../assets/js/layout.js" defer></script>
   </head>
-  <body>
-    <header class="site-header">
-      <div class="site-header-inner">
-        <a class="site-brand" href="../index.html">
-          <span class="site-brand-name">Soma Bhagat</span>
-        </a>
-        <div class="site-nav-group">
-          <nav class="site-nav" aria-label="Primary">
-            <a href="../index.html">Home</a>
-            <a href="../allblogs.html" class="is-active">Blogs</a>
-            <a href="../about.html">About</a>
-            <a href="mailto:bhagatsoma@gmail.com">Contact</a>
-          </nav>
-          <div class="nav-social" aria-label="Social profiles">
-            <a
-              class="social-icon-link"
-              href="https://www.linkedin.com/in/soma-bhagat/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect width="24" height="24" rx="4" fill="#0A66C2" />
-                <path
-                  fill="#ffffff"
-                  d="M7.5 9.5H5v9h2.5v-9zM6.25 5.25a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM19 13.1c0-2.4-1.3-3.85-3.4-3.85-1.55 0-2.3.85-2.65 1.45V9.5H10.5v9H13v-4.7c0-1.25.25-2.45 1.8-2.45 1.5 0 1.7 1.4 1.7 2.55v4.6H19v-5.4z"
-                />
-              </svg>
-            </a>
-            <a
-              class="social-icon-link"
-              href="https://www.freelance.de/freelancer/soma_bhagat"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Freelance.de"
-              title="Freelance.de"
-            >
-              <img src="../assets/images/icons/freelancede.svg" alt="Freelance.de" />
-            </a>
-            <a
-              class="social-icon-link"
-              href="https://www.xing.com/profile/Soma_Bhagat/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="XING"
-              title="XING"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#006567" d="M4.2 7.2h3.3l2.2 3.8-3.1 5.3H3.3l3.1-5.3-2.2-3.8z" />
-                <path fill="#B0D200" d="M14.7 3h3.6l-5.6 9.8L17 21h-3.6l-4.3-8.2L14.7 3z" />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </header>
+  <body data-base=".." data-nav="blogs">
+    <div id="site-header"></div>
 
-    <main class="article-shell">
-      <div class="article-topbar">
+    <main class="blog-shell">
+      <div class="blog-topbar">
         <a class="back-link" href="../allblogs.html">&larr; Back to all blogs</a>
-        <span class="article-author-chip">Agentic AI & Engineering</span>
+        <span class="blog-author-chip">Agentic AI & Engineering</span>
       </div>
 
       <article class="blog-wrap theme-blue">
@@ -89,7 +35,7 @@
   <div class="blog-byline">
     <span class="colored-bold">Payments Engineering &amp; Strategy</span>
     <div class="blog-byline-dot"></div>
-    <span class="colored-bold">14 min read</span>
+    <span class="colored-bold"><span data-release-date="2027-01-01" data-release-label="Jan 2027">Dec 2026</span> · 14 min read</span>
   </div>
 
   <p>
@@ -121,18 +67,18 @@
           Shared secrets or passwords transmitted across open network channels
         </div>
       </div>
-    
+
   </div>
 
   <div style="display: flex; flex-direction: column; gap: 16px; margin: 2rem 0;">
     <div class="impact-card">
       <div class="impact-who">The Strategic Transition</div>
       <div class="impact-title">Evolution of E-Commerce Authentication</div>
-      <ul class="impact-list">
-        <li><strong>Legacy Authentication:</strong> Static passwords, SMS OTP interception risks, high cart abandonment, and forced 3DS redirects.</li>
-        <li><strong>Invisible Commerce (Human):</strong> Device-native FIDO2/WebAuthn passkeys bound to hardware security modules (HSMs).</li>
-        <li><strong>Intelligent Commerce (Engine):</strong> Real-time Risk-Based Authentication (RBA), tokenization, and enriched EMV 3DS data payloads.</li>
-        <li><strong>Agentic Commerce (Machine):</strong> Cryptographically delegated authority tokens allowing AI agents to transact within strict risk parameters.</li>
+      <ul class="impact-list impact-list--cols">
+        <li><strong>Legacy Authentication:</strong> <span>Static passwords, SMS OTP interception risks, high cart abandonment, and forced 3DS redirects.</span></li>
+        <li><strong>Invisible Commerce (Human):</strong> <span>Device-native FIDO2/WebAuthn passkeys bound to hardware security modules (HSMs).</span></li>
+        <li><strong>Intelligent Commerce (Engine):</strong> <span>Real-time Risk-Based Authentication (RBA), tokenization, and enriched EMV 3DS data payloads.</span></li>
+        <li><strong>Agentic Commerce (Machine):</strong> <span>Cryptographically delegated authority tokens allowing AI agents to transact within strict risk parameters.</span></li>
       </ul>
     </div>
   </div>
@@ -141,7 +87,7 @@
   <div class="impact-card" style="border-left: 4px solid var(--theme-color); background: var(--theme-bg-light); padding: 24px; border-radius: 8px; margin: 2.5rem 0;">
     <div class="impact-who" style="text-transform: uppercase; font-size: 11px; letter-spacing: 1.2px; font-weight: 700; color: var(--theme-color);">Executive Leadership Briefing</div>
     <h3 style="margin: 8px 0 16px 0; font-size: 1.35rem; color: var(--theme-text-dark);">Overcoming the "Wait and See" Strategy: Why Legacy Authentication Investment Is a Sunk Cost Trap</h3>
-    
+
     <p style="font-size: 0.95rem; line-height: 1.6; color: #333; margin-bottom: 12px;">
       When C-level stakeholders state, <em>"We recently purchased an authentication solution and want to evaluate its ROI before investing in passkeys,"</em> they are evaluating security as a static cost center rather than a growth driver.
     </p>
@@ -150,15 +96,18 @@
       Here is how forward-thinking payment leaders align executive consensus around immediate passkey adoption without invalidating previous stack investments:
     </p>
 
-    <ul class="impact-list" style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 12px;">
+    <ul class="impact-list impact-list--cols" style="margin: 0; padding: 0;">
       <li>
-        <strong>1. Passkeys Enhance (Not Replace) Recent Stack Investments:</strong> Passkeys act as an ultra-fast hardware verification client. They feed high-fidelity cryptographic proof into your newly acquired ACS and Risk-Based Authentication (RBA) engines, dramatically increasing their baseline authorization precision.
+        <strong>1. Passkeys Enhance (Not Replace) Recent Stack Investments:</strong>
+        <span>Passkeys act as an ultra-fast hardware verification client. They feed high-fidelity cryptographic proof into your newly acquired ACS and Risk-Based Authentication (RBA) engines, dramatically increasing their baseline authorization precision.</span>
       </li>
       <li>
-        <strong>2. The Hidden Cost of the "Wait &amp; See" Window:</strong> Maintaining legacy SMS OTPs or app-redirect challenges while waiting 12 months costs mid-market and enterprise merchants between <strong>15% to 25% in cumulative conversion drop-off</strong> and millions in recurring telecommunication OTP dispatch fees.
+        <strong>2. The Hidden Cost of the "Wait &amp; See" Window:</strong>
+        <span>Maintaining legacy SMS OTPs or app-redirect challenges while waiting 12 months costs mid-market and enterprise merchants between <strong>15% to 25% in cumulative conversion drop-off</strong> and millions in recurring telecommunication OTP dispatch fees.</span>
       </li>
       <li>
-        <strong>3. Capitalizing on the Agentic Commerce Shift:</strong> Legacy identity suites are built strictly for active human sessions. Investing in passkey delegation now ensures your payment stack is immediately capable of processing machine-to-machine AI purchases safely under PSD3/PSR regulations.
+        <strong>3. Capitalizing on the Agentic Commerce Shift:</strong>
+        <span>Legacy identity suites are built strictly for active human sessions. Investing in passkey delegation now ensures your payment stack is immediately capable of processing machine-to-machine AI purchases safely under PSD3/PSR regulations.</span>
       </li>
     </ul>
   </div>
@@ -167,20 +116,23 @@
   <div class="impact-card" style="border-left: 4px solid #107c41; background: #f3f9f5; padding: 24px; border-radius: 8px; margin: 1.5rem 0;">
     <div class="impact-who" style="text-transform: uppercase; font-size: 11px; letter-spacing: 1.2px; font-weight: 700; color: #107c41;">Legal &amp; Regulatory Strategy</div>
     <h3 style="margin: 8px 0 16px 0; font-size: 1.25rem; color: #0b4a26;">De-Risking Passkeys for Legal &amp; Compliance Teams</h3>
-    
+
     <p style="font-size: 0.95rem; line-height: 1.6; color: #222; margin-bottom: 12px;">
       When legal teams hesitate over biometric passkeys, their concerns usually stem from two misconceptions: biometric data privacy risks under GDPR and multi-factor compliance under PSD2/PSD3. Here is how passkey architecture addresses every legal audit requirement:
     </p>
 
-    <ul class="impact-list" style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; color: #222;">
+    <ul class="impact-list impact-list--cols" style="margin: 0; padding: 0; color: #222;">
       <li>
-        <strong>Zero Biometric Data Liability (GDPR Compliance):</strong> Biometrics are processed strictly on-device inside hardware Secure Enclaves. No biometric template ever leaves the user device or reaches company servers, eliminating GDPR biometric storage liability.
+        <strong>Zero Biometric Data Liability (GDPR Compliance):</strong>
+        <span>Biometrics are processed strictly on-device inside hardware Secure Enclaves. No biometric template ever leaves the user device or reaches company servers, eliminating GDPR biometric storage liability.</span>
       </li>
       <li>
-        <strong>Native Multi-Factor SCA (PSD2 / PSD3 Mandate):</strong> FIDO2 passkeys satisfy two independent SCA factors in a single user action: <em>Possession</em> (device-bound private key) plus <em>Inherence/Knowledge</em> (local biometric or device PIN), fully endorsed by EBA guidelines.
+        <strong>Native Multi-Factor SCA (PSD2 / PSD3 Mandate):</strong>
+        <span>FIDO2 passkeys satisfy two independent SCA factors in a single user action: <em>Possession</em> (device-bound private key) plus <em>Inherence/Knowledge</em> (local biometric or device PIN), fully endorsed by EBA guidelines.</span>
       </li>
       <li>
-        <strong>Phishing-Resistant Audit Trail:</strong> Unlike SMS OTPs which are vulnerable to SIM-swapping attacks, passkeys cryptographically bind every transaction challenge to the specific domain (RP ID). This creates an immutable, legally defensible audit record for dispute resolution.
+        <strong>Phishing-Resistant Audit Trail:</strong>
+        <span>Unlike SMS OTPs which are vulnerable to SIM-swapping attacks, passkeys cryptographically bind every transaction challenge to the specific domain (RP ID). This creates an immutable, legally defensible audit record for dispute resolution.</span>
       </li>
     </ul>
   </div>
@@ -444,89 +396,20 @@
   </div>
 </article>
 
-      <nav class="article-bottom-nav" aria-label="Article navigation">
-          <a class="post-nav-card prev" href="./16-PSD3_AI_Agents.html">
-            <span class="post-nav-label">&larr; Previous Blog</span>
-            <span class="post-nav-title">The PSD3 / PSR Paradox: Why AI Agents Are About to Break Strong Customer Authentication</span>
+      <section class="related-blogs" aria-label="Related blogs">
+        <h2 class="related-blogs-heading">Related Blogs</h2>
+        <div class="related-grid">
+          <a class="related-card" href="./16-PSD3_AI_Agents.html">
+            <span class="related-card-meta">Dec 2026 · 16 min</span>
+            <span class="related-card-title">The PSD3 / PSR Paradox: AI Agents &amp; SCA</span>
           </a>
-          <a class="post-nav-card next" href="./18-digital_euro.html">
-            <span class="post-nav-label">Next Blog &rarr;</span>
-            <span class="post-nav-title">The Digital Euro (D€) in Retail Banking: How Retail Banks Translate Regulatory Mandates into Commercial Value</span>
+          <a class="related-card" href="./4-Santander_and_Mastercard.html">
+            <span class="related-card-meta">Dec 2025 · 5 min</span>
+            <span class="related-card-title">Santander &amp; Mastercard AI Agent Payment</span>
           </a>
-      </nav>
+        </div>
+      </section>
     </main>
-    <footer class="site-footer">
-      <div class="site-footer-inner">
-        <div>
-          <p class="footer-brand">Soma Bhagat</p>
-          <p class="footer-note">Payments Product Expert</p>
-        </div>
-        <div class="footer-links">
-          <a href="../index.html">Home</a>
-          <a href="../allblogs.html">Blogs</a>
-          <a href="../about.html">About</a>
-          <a href="mailto:bhagatsoma@gmail.com">Contact</a>
-          <span class="footer-social" aria-label="Profiles">
-            <a
-              class="social-icon-link"
-              href="https://www.linkedin.com/in/soma-bhagat/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect width="24" height="24" rx="4" fill="#0A66C2" />
-                <path
-                  fill="#ffffff"
-                  d="M7.5 9.5H5v9h2.5v-9zM6.25 5.25a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM19 13.1c0-2.4-1.3-3.85-3.4-3.85-1.55 0-2.3.85-2.65 1.45V9.5H10.5v9H13v-4.7c0-1.25.25-2.45 1.8-2.45 1.5 0 1.7 1.4 1.7 2.55v4.6H19v-5.4z"
-                />
-              </svg>
-            </a>
-            <a
-              class="social-icon-link"
-              href="https://www.freelance.de/freelancer/soma_bhagat"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Freelance.de"
-              title="Freelance.de"
-            >
-              <img src="../assets/images/icons/freelancede.svg" alt="Freelance.de" />
-            </a>
-            <a
-              class="social-icon-link"
-              href="https://www.xing.com/profile/Soma_Bhagat/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="XING"
-              title="XING"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#006567" d="M4.2 7.2h3.3l2.2 3.8-3.1 5.3H3.3l3.1-5.3-2.2-3.8z" />
-                <path fill="#B0D200" d="M14.7 3h3.6l-5.6 9.8L17 21h-3.6l-4.3-8.2L14.7 3z" />
-              </svg>
-            </a>
-            <a
-              class="social-icon-link"
-              href="https://github.com/somabhagat"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              title="GitHub"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  fill="#181717"
-                  fill-rule="evenodd"
-                  clip-rule="evenodd"
-                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"
-                />
-              </svg>
-            </a>
-          </span>
-        </div>
-      </div>
-    </footer>
-    
+    <div id="site-footer"></div>
   </body>
 </html>

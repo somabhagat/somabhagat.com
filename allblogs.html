@@ -10,64 +10,10 @@
     />
     <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
     <link rel="stylesheet" href="./assets/css/master.css" />
+    <script src="./assets/js/layout.js" defer></script>
   </head>
-  <body>
-    <header class="site-header">
-      <div class="site-header-inner">
-        <a class="site-brand" href="./index.html">
-          <span class="site-brand-name">Soma Bhagat</span>
-        </a>
-        <div class="site-nav-group">
-          <nav class="site-nav" aria-label="Primary">
-            <a href="./index.html">Home</a>
-            <a href="./allblogs.html" class="is-active">Blogs</a>
-            <a href="./about.html">About</a>
-            <a href="mailto:bhagatsoma@gmail.com">Contact</a>
-          </nav>
-          <div class="nav-social" aria-label="Social profiles">
-            <a
-              class="social-icon-link"
-              href="https://www.linkedin.com/in/soma-bhagat/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect width="24" height="24" rx="4" fill="#0A66C2" />
-                <path
-                  fill="#ffffff"
-                  d="M7.5 9.5H5v9h2.5v-9zM6.25 5.25a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM19 13.1c0-2.4-1.3-3.85-3.4-3.85-1.55 0-2.3.85-2.65 1.45V9.5H10.5v9H13v-4.7c0-1.25.25-2.45 1.8-2.45 1.5 0 1.7 1.4 1.7 2.55v4.6H19v-5.4z"
-                />
-              </svg>
-            </a>
-            <a
-              class="social-icon-link"
-              href="https://www.freelance.de/freelancer/soma_bhagat"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Freelance.de"
-              title="Freelance.de"
-            >
-              <img src="./assets/images/icons/freelancede.svg" alt="Freelance.de" />
-            </a>
-            <a
-              class="social-icon-link"
-              href="https://www.xing.com/profile/Soma_Bhagat/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="XING"
-              title="XING"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#006567" d="M4.2 7.2h3.3l2.2 3.8-3.1 5.3H3.3l3.1-5.3-2.2-3.8z" />
-                <path fill="#B0D200" d="M14.7 3h3.6l-5.6 9.8L17 21h-3.6l-4.3-8.2L14.7 3z" />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </header>
+  <body data-base="." data-nav="blogs">
+    <div id="site-header"></div>
 
     <main>
       <section class="section-block">
@@ -95,7 +41,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill">Digital Money</span>
-                    <span class="blog-readtime">10 min</span>
+                    <span class="blog-readtime"><span data-release-date="2027-02-01" data-release-label="Feb 2027">Dec 2026</span> · 10 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/18-digital_euro.html">The Digital Euro (D€) in Retail Banking</a></h2>
                   <p class="blog-card-excerpt">Bank middleware, €3,000 holding limits, liquidity sweeps, and ECB DESP integration.</p>
@@ -112,7 +58,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill green">Auth &amp; AI Agents</span>
-                    <span class="blog-readtime">14 min</span>
+                    <span class="blog-readtime"><span data-release-date="2027-01-01" data-release-label="Jan 2027">Dec 2026</span> · 14 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/17-passkey.html">Beyond Checkout: Passkeys &amp; AI Agents</a></h2>
                   <p class="blog-card-excerpt">FIDO2/WebAuthn passkeys, network tokenization, and delegated agentic commerce.</p>
@@ -121,7 +67,7 @@
               </div>
             </article>
 
-            <article class="blog-card" data-pillar="ai">
+            <article class="blog-card" data-pillar="ai" data-publish-date="2026-12-01">
               <a class="blog-card-thumb" href="./blogs/16-PSD3_AI_Agents.html">
                 <img src="./assets/images/blogs/psd3-ai-agents.jpg" alt="Robotic hand reaching toward human hand" loading="lazy" />
               </a>
@@ -129,7 +75,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill green">Regulation · AI</span>
-                    <span class="blog-readtime">16 min</span>
+                    <span class="blog-readtime">Dec 2026 · 16 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/16-PSD3_AI_Agents.html">The PSD3 / PSR Paradox: AI Agents &amp; SCA</a></h2>
                   <p class="blog-card-excerpt">Resolving human-centric SCA rules with ISO 20022 agentic metadata payloads.</p>
@@ -138,7 +84,7 @@
               </div>
             </article>
 
-            <article class="blog-card" data-pillar="rails">
+            <article class="blog-card" data-pillar="rails" data-publish-date="2026-11-01">
               <a class="blog-card-thumb" href="./blogs/15-stablecoin.html">
                 <img src="./assets/images/global-stablecoin-regulation-map.png" alt="Global stablecoin regulation map" loading="lazy" />
               </a>
@@ -146,7 +92,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill">Digital Assets</span>
-                    <span class="blog-readtime">10 min</span>
+                    <span class="blog-readtime">Nov 2026 · 10 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/15-stablecoin.html">Stablecoins: The Atomic Settlement Revolution</a></h2>
                   <p class="blog-card-excerpt">Closing the T+2 reconciliation gap with programmable atomic finality.</p>
@@ -155,7 +101,7 @@
               </div>
             </article>
 
-            <article class="blog-card" data-pillar="regulation">
+            <article class="blog-card" data-pillar="regulation" data-publish-date="2026-10-01">
               <a class="blog-card-thumb" href="./blogs/14-wero.html">
                 <img src="./assets/images/wero-map.svg" alt="European map of Wero payment network" loading="lazy" />
               </a>
@@ -163,7 +109,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill">Sovereignty</span>
-                    <span class="blog-readtime">12 min</span>
+                    <span class="blog-readtime">Oct 2026 · 12 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/14-wero.html">Wero &amp; European Payments Sovereignty</a></h2>
                   <p class="blog-card-excerpt">EPI’s account-to-account stack built on SEPA Instant across core EU markets.</p>
@@ -172,7 +118,7 @@
               </div>
             </article>
 
-            <article class="blog-card" data-pillar="ai">
+            <article class="blog-card" data-pillar="ai" data-publish-date="2026-09-01">
               <a class="blog-card-thumb" href="./blogs/13-devops.html">
                 <img src="./assets/images/blogs/phoenix-devops.jpg" alt="Isometric illustration of server infrastructure and payment DevOps" loading="lazy" />
               </a>
@@ -180,7 +126,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill green">DevOps &amp; AI</span>
-                    <span class="blog-readtime">15 min</span>
+                    <span class="blog-readtime">Sep 2026 · 15 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/13-devops.html">The Phoenix Payment: Integrity in the AI Age</a></h2>
                   <p class="blog-card-excerpt">Applying The Phoenix Project principles to 10-second A2A settlement SLAs.</p>
@@ -189,7 +135,7 @@
               </div>
             </article>
 
-            <article class="blog-card" data-pillar="rails">
+            <article class="blog-card" data-pillar="rails" data-publish-date="2026-08-01">
               <a class="blog-card-thumb" href="./blogs/12-P2P_A2A.html">
                 <img src="./assets/images/blogs/p2p-a2a.jpg" alt="Contactless smartphone payment at terminal" loading="lazy" />
               </a>
@@ -197,7 +143,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill">P2P &amp; A2A</span>
-                    <span class="blog-readtime">15 min</span>
+                    <span class="blog-readtime">Aug 2026 · 15 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/12-P2P_A2A.html">The "Card Killer" Evolution: P2P &amp; A2A</a></h2>
                   <p class="blog-card-excerpt">Five lessons on why displacing cards requires more than instant rails.</p>
@@ -206,7 +152,7 @@
               </div>
             </article>
 
-            <article class="blog-card" data-pillar="regulation">
+            <article class="blog-card" data-pillar="regulation" data-publish-date="2026-07-01">
               <a class="blog-card-thumb" href="./blogs/11-SEPA.html">
                 <img src="./assets/images/blogs/sepa-instant.jpg" alt="European Union flags in Brussels" loading="lazy" />
               </a>
@@ -214,7 +160,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill">SEPA Instant</span>
-                    <span class="blog-readtime">10 min</span>
+                    <span class="blog-readtime">Jul 2026 · 10 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/11-SEPA.html">SEPA Instant &amp; the Mandate for Change</a></h2>
                   <p class="blog-card-excerpt">Regulation (EU) 2024/886, Verification of Payee, and 10-second liquidity baselines.</p>
@@ -223,7 +169,7 @@
               </div>
             </article>
 
-            <article class="blog-card" data-pillar="rails">
+            <article class="blog-card" data-pillar="rails" data-publish-date="2026-06-01">
               <a class="blog-card-thumb" href="./blogs/10-Swiss_Payments_Stack.html">
                 <img src="./assets/images/blogs/swiss-stack.png" alt="Digital payment network visualization representing the Swiss payments stack" loading="lazy" />
               </a>
@@ -231,7 +177,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill teal">Swiss Stack</span>
-                    <span class="blog-readtime">10 min</span>
+                    <span class="blog-readtime">Jun 2026 · 10 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/10-Swiss_Payments_Stack.html">The Swiss Payments Stack Explained</a></h2>
                   <p class="blog-card-excerpt">SIC5, euroSIC, ISO 20022 QR-bills, and TWINT’s domestic architecture.</p>
@@ -240,7 +186,7 @@
               </div>
             </article>
 
-            <article class="blog-card" data-pillar="regulation">
+            <article class="blog-card" data-pillar="regulation" data-publish-date="2026-05-01">
               <a class="blog-card-thumb" href="./blogs/9-PSD3.html">
                 <img src="./assets/images/blogs/psd3-psr.jpg" alt="European Parliament Strasbourg hemicycle" loading="lazy" />
               </a>
@@ -248,7 +194,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill">PSD Series · Pt 4</span>
-                    <span class="blog-readtime">12 min</span>
+                    <span class="blog-readtime">May 2026 · 12 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/9-PSD3.html">PSD3 and PSR: Technical Deep Dive</a></h2>
                   <p class="blog-card-excerpt">Directive vs. Regulation split, fraud liability shifts, and Open Banking APIs.</p>
@@ -257,7 +203,7 @@
               </div>
             </article>
 
-            <article class="blog-card" data-pillar="regulation">
+            <article class="blog-card" data-pillar="regulation" data-publish-date="2026-04-01">
               <a class="blog-card-thumb" href="./blogs/8-PSD2.html">
                 <img src="./assets/images/blogs/psd2-sca.jpg" alt="Strong Customer Authentication and payment security concept" loading="lazy" />
               </a>
@@ -265,7 +211,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill">PSD Series · Pt 3</span>
-                    <span class="blog-readtime">8 min</span>
+                    <span class="blog-readtime">Apr 2026 · 8 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/8-PSD2.html">PSD2, SCA &amp; the AI Agent Revolution</a></h2>
                   <p class="blog-card-excerpt">How Strong Customer Authentication evolves toward delegated machine authority.</p>
@@ -274,7 +220,7 @@
               </div>
             </article>
 
-            <article class="blog-card" data-pillar="regulation">
+            <article class="blog-card" data-pillar="regulation" data-publish-date="2026-03-01">
               <a class="blog-card-thumb" href="./blogs/7-PSD1.html">
                 <img src="./assets/images/blogs/psd1.jpg" alt="European Commission Berlaymont building in Brussels" loading="lazy" />
               </a>
@@ -282,7 +228,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill">PSD Series · Pt 2</span>
-                    <span class="blog-readtime">8 min</span>
+                    <span class="blog-readtime">Mar 2026 · 8 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/7-PSD1.html">PSD1: Foundation of European Payments</a></h2>
                   <p class="blog-card-excerpt">How the 2007 directive introduced the Payment Institution licence across 30 countries.</p>
@@ -291,7 +237,7 @@
               </div>
             </article>
 
-            <article class="blog-card" data-pillar="regulation">
+            <article class="blog-card" data-pillar="regulation" data-publish-date="2026-02-01">
               <a class="blog-card-thumb" href="./blogs/6_PSD1_PSD2_PSD3.html">
                 <img src="./assets/images/blogs/psd-overview.jpg" alt="Frankfurt financial district skyline" loading="lazy" />
               </a>
@@ -299,7 +245,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill">PSD Series · Pt 1</span>
-                    <span class="blog-readtime">10 min</span>
+                    <span class="blog-readtime">Feb 2026 · 10 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/6_PSD1_PSD2_PSD3.html">PSD1, PSD2, PSD3: 15 Years Explained</a></h2>
                   <p class="blog-card-excerpt">From national fragmentation to Open Banking APIs and AI payment accountability.</p>
@@ -308,7 +254,7 @@
               </div>
             </article>
 
-            <article class="blog-card" data-pillar="rails">
+            <article class="blog-card" data-pillar="rails" data-publish-date="2026-01-01">
               <a class="blog-card-thumb" href="./blogs/5-ISO8583_ISO20022.html">
                 <img src="./assets/images/blogs/ISO8583_20022.jpg" alt="ISO 20022  vs ISO 8583 image" loading="lazy" />
               </a>
@@ -316,7 +262,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill">Standards</span>
-                    <span class="blog-readtime">10 min</span>
+                    <span class="blog-readtime">Jan 2026 · 10 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/5-ISO8583_ISO20022.html">ISO 8583, ISO 20022 &amp; Payment APIs</a></h2>
                   <p class="blog-card-excerpt">Comparing binary card bitmaps, structured XML clearing, and RESTful JSON APIs.</p>
@@ -325,7 +271,7 @@
               </div>
             </article>
 
-            <article class="blog-card" data-pillar="ai">
+            <article class="blog-card" data-pillar="ai" data-publish-date="2025-12-01">
               <a class="blog-card-thumb" href="./blogs/4-Santander_and_Mastercard.html">
                 <img src="./assets/images/blogs/santander-mc.jpg" alt="Point-of-sale card payment terminal" loading="lazy" />
               </a>
@@ -333,7 +279,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill green">AI Innovation</span>
-                    <span class="blog-readtime">5 min</span>
+                    <span class="blog-readtime">Dec 2025 · 5 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/4-Santander_and_Mastercard.html">Santander &amp; Mastercard AI Agent Payment</a></h2>
                   <p class="blog-card-excerpt">What Europe’s first live agent-executed payment signals for tokenization and risk.</p>
@@ -342,7 +288,7 @@
               </div>
             </article>
 
-            <article class="blog-card" data-pillar="ai">
+            <article class="blog-card" data-pillar="ai" data-publish-date="2025-11-01">
               <a class="blog-card-thumb" href="./blogs/3-vibe_coding.html">
                 <img src="./assets/images/blogs/vibe-coding.jpg" alt="Software source code displayed on dark monitor" loading="lazy" />
               </a>
@@ -350,7 +296,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill green">Payments &amp; AI</span>
-                    <span class="blog-readtime">6 min</span>
+                    <span class="blog-readtime">Nov 2025 · 6 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/3-vibe_coding.html">Vibe Coding &amp; MCP in Payment Orchestration</a></h2>
                   <p class="blog-card-excerpt">Pairing Model Context Protocol tooling with zero-error clearing realities.</p>
@@ -359,7 +305,7 @@
               </div>
             </article>
 
-            <article class="blog-card" data-pillar="rails">
+            <article class="blog-card" data-pillar="rails" data-publish-date="2025-10-01">
               <a class="blog-card-thumb" href="./blogs/2-baas.html">
                 <img src="./assets/images/blogs/baas.jpg" alt="Modern glass banking tower architecture" loading="lazy" />
               </a>
@@ -367,7 +313,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill">Infrastructure</span>
-                    <span class="blog-readtime">5 min</span>
+                    <span class="blog-readtime">Oct 2025 · 5 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/2-baas.html">Banking as a Service: The API Revolution</a></h2>
                   <p class="blog-card-excerpt">How sponsor banks, BaaS middleware, and embedded APIs unbundle banking.</p>
@@ -376,7 +322,7 @@
               </div>
             </article>
 
-            <article class="blog-card" data-pillar="resilience">
+            <article class="blog-card" data-pillar="resilience" data-publish-date="2025-09-01">
               <a class="blog-card-thumb" href="./blogs/1-surviving.html">
                 <img src="./assets/images/blogs/surviving.jpg" alt="Calm mountain horizon symbolizing patience and resilience" loading="lazy" />
               </a>
@@ -384,7 +330,7 @@
                 <div>
                   <div class="blog-card-meta">
                     <span class="blog-pill amber">Perspective</span>
-                    <span class="blog-readtime">4 min</span>
+                    <span class="blog-readtime">Sep 2025 · 4 min</span>
                   </div>
                   <h2 class="blog-card-title"><a href="./blogs/1-surviving.html">Surviving Difficult Times</a></h2>
                   <p class="blog-card-excerpt">Reflections on patience, perspective, and quiet endurance through hard seasons.</p>
@@ -397,81 +343,11 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="site-footer-inner">
-        <div>
-          <p class="footer-brand">Soma Bhagat</p>
-          <p class="footer-note">Payments Product Expert</p>
-        </div>
-        <div class="footer-links">
-          <a href="./index.html">Home</a>
-          <a href="./allblogs.html">Blogs</a>
-          <a href="./about.html">About</a>
-          <a href="mailto:bhagatsoma@gmail.com">Contact</a>
-          <span class="footer-social" aria-label="Profiles">
-            <a
-              class="social-icon-link"
-              href="https://www.linkedin.com/in/soma-bhagat/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect width="24" height="24" rx="4" fill="#0A66C2" />
-                <path
-                  fill="#ffffff"
-                  d="M7.5 9.5H5v9h2.5v-9zM6.25 5.25a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM19 13.1c0-2.4-1.3-3.85-3.4-3.85-1.55 0-2.3.85-2.65 1.45V9.5H10.5v9H13v-4.7c0-1.25.25-2.45 1.8-2.45 1.5 0 1.7 1.4 1.7 2.55v4.6H19v-5.4z"
-                />
-              </svg>
-            </a>
-            <a
-              class="social-icon-link"
-              href="https://www.freelance.de/freelancer/soma_bhagat"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Freelance.de"
-              title="Freelance.de"
-            >
-              <img src="./assets/images/icons/freelancede.svg" alt="Freelance.de" />
-            </a>
-            <a
-              class="social-icon-link"
-              href="https://www.xing.com/profile/Soma_Bhagat/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="XING"
-              title="XING"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#006567" d="M4.2 7.2h3.3l2.2 3.8-3.1 5.3H3.3l3.1-5.3-2.2-3.8z" />
-                <path fill="#B0D200" d="M14.7 3h3.6l-5.6 9.8L17 21h-3.6l-4.3-8.2L14.7 3z" />
-              </svg>
-            </a>
-            <a
-              class="social-icon-link"
-              href="https://github.com/somabhagat"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              title="GitHub"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path
-                  fill="#181717"
-                  fill-rule="evenodd"
-                  clip-rule="evenodd"
-                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"
-                />
-              </svg>
-            </a>
-          </span>
-        </div>
-      </div>
-    </footer>
+    <div id="site-footer"></div>
 
     <script>
       (function () {
+
         var buttons = document.querySelectorAll(".filter-btn");
         var cards = document.querySelectorAll("#blog-grid .blog-card");
         if (!buttons.length || !cards.length) return;

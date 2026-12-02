@@ -1,7 +1,7 @@
 /* =============================================================================
    SOMABHAGAT.COM — MASTER SITE STYLESHEET
-   Calm, scannable editorial layout with full-width portrait banners,
-   generous whitespace, and institutional blue accents.
+   Shared design tokens, header/navigation, full-width banners, home/archive/
+   about layouts, and footer.
    ============================================================================= */
 
 :root {
@@ -21,7 +21,6 @@
   --accent-teal-tint: #e1f5ee;
 
   --brand-heading-size: 22px;
-
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
@@ -157,7 +156,7 @@ img {
   justify-content: center;
   width: 24px;
   height: 24px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   opacity: 0.92;
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
@@ -220,13 +219,6 @@ img {
   line-height: 1.2;
 }
 
-.section-lead {
-  font-size: 15.5px;
-  color: var(--ink-muted);
-  margin: 0;
-  max-width: 58ch;
-}
-
 .section-header-row {
   display: flex;
   align-items: center;
@@ -248,21 +240,34 @@ img {
 }
 
 /* =============================================================================
-   FULL-WIDTH LANDING BANNER (INDEX.HTML)
+   FULL-WIDTH BANNERS (INDEX & ABOUT)
    ============================================================================= */
-.landing-banner-section {
+.landing-banner-section,
+.about-banner-section {
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-hairline);
-  padding: 28px 0 40px;
+  padding: 28px 0 36px;
 }
 
-.landing-banner {
+.landing-banner-section {
+  padding-bottom: 40px;
+}
+
+.landing-banner,
+.about-banner-frame {
   position: relative;
   width: 100%;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border-hairline);
+}
+
+.landing-banner {
   background: #e4ebf2;
+}
+
+.about-banner-frame {
+  background: var(--bg-subtle);
 }
 
 .landing-banner-img {
@@ -270,18 +275,32 @@ img {
   height: 440px;
   object-fit: cover;
   object-position: 18% 15%;
-  display: block;
 }
 
-.landing-banner-copy {
+.about-banner-frame img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  object-position: 20% 15%;
+}
+
+.landing-banner-copy,
+.about-banner-copy {
   position: absolute;
   top: 50%;
   right: 44px;
-  left: 44%;
   transform: translateY(-50%);
   padding: 0;
   background: transparent;
   border: none;
+}
+
+.landing-banner-copy {
+  left: 44%;
+}
+
+.about-banner-copy {
+  left: 52%;
 }
 
 .hero-kicker {
@@ -311,52 +330,8 @@ img {
   margin: 0;
 }
 
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--accent-deep);
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 600;
-  padding: 10px 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--accent-deep);
-}
-
-.btn-primary:hover {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: #ffffff;
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--bg-surface);
-  color: var(--ink-primary);
-  font-size: 14px;
-  font-weight: 600;
-  padding: 10px 18px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
-}
-
-.btn-secondary:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-}
-
 /* =============================================================================
-   BACKGROUND & PROOF POINTS (INDEX.HTML)
+   BACKGROUND & PROOF POINTS (INDEX)
    ============================================================================= */
 .background-section {
   background: var(--bg-surface);
@@ -403,8 +378,40 @@ img {
 }
 
 /* =============================================================================
-   BLOG CARDS WITH THUMBNAIL IMAGES (HOME & ARCHIVE)
+   BLOG CARDS & FILTER BAR (HOME & ALLBLOGS)
    ============================================================================= */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.filter-btn {
+  appearance: none;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.filter-btn.is-active {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: #ffffff;
+}
+
 .blog-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -478,9 +485,20 @@ img {
   border-radius: var(--radius-sm);
 }
 
-.blog-pill.teal   { color: #04342c; background: var(--accent-teal-tint); }
-.blog-pill.green  { color: #14532d; background: #e8f5ee; }
-.blog-pill.amber  { color: #854f0b; background: #faeeda; }
+.blog-pill.teal {
+  color: #04342c;
+  background: var(--accent-teal-tint);
+}
+
+.blog-pill.green {
+  color: #14532d;
+  background: #e8f5ee;
+}
+
+.blog-pill.amber {
+  color: #854f0b;
+  background: #faeeda;
+}
 
 .blog-readtime {
   font-family: var(--font-mono);
@@ -522,7 +540,7 @@ img {
 }
 
 /* =============================================================================
-   COMPACT SERIES STRIP (HOME)
+   REGULATORY SERIES STRIP (HOME)
    ============================================================================= */
 .series-strip {
   background: var(--bg-surface);
@@ -573,77 +591,8 @@ img {
 }
 
 /* =============================================================================
-   FILTER BAR (ARCHIVE)
+   ABOUT PAGE CONTENT
    ============================================================================= */
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 28px;
-}
-
-.filter-btn {
-  appearance: none;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  color: var(--ink-body);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  padding: 7px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.filter-btn:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-}
-
-.filter-btn.is-active {
-  background: var(--accent-deep);
-  border-color: var(--accent-deep);
-  color: #ffffff;
-}
-
-/* =============================================================================
-   ABOUT PAGE — FULL-WIDTH BANNER & CONCISE CV SECTIONS
-   ============================================================================= */
-.about-banner-section {
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border-hairline);
-  padding: 28px 0 36px;
-}
-
-.about-banner-frame {
-  position: relative;
-  width: 100%;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-subtle);
-}
-
-.about-banner-frame img {
-  width: 100%;
-  height: 400px;
-  object-fit: cover;
-  object-position: 20% 15%;
-  display: block;
-}
-
-.about-banner-copy {
-  position: absolute;
-  top: 50%;
-  left: 52%;
-  right: 44px;
-  transform: translateY(-50%);
-  padding: 0;
-  background: transparent;
-  border: none;
-}
-
 .about-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
@@ -712,93 +661,6 @@ img {
   margin: 0;
   font-size: 13.5px;
   color: var(--ink-muted);
-}
-
-/* =============================================================================
-   BLOG POST PAGE CHROME (BREADCRUMB & POST NAVIGATION)
-   ============================================================================= */
-.article-shell {
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border-hairline);
-  padding: 36px 24px 72px;
-}
-
-.article-topbar {
-  max-width: 680px;
-  margin: 0 auto 28px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border-hairline);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-muted);
-}
-
-.back-link:hover {
-  color: var(--accent-primary);
-}
-
-.article-author-chip {
-  font-size: 12px;
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-}
-
-.article-bottom-nav {
-  max-width: 680px;
-  margin: 48px auto 0;
-  padding-top: 28px;
-  border-top: 1px solid var(--border-hairline);
-  display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.post-nav-card {
-  flex: 1;
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  padding: 16px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.post-nav-card:hover {
-  border-color: var(--accent-primary);
-  background: var(--accent-tint);
-}
-
-.post-nav-card.next {
-  text-align: right;
-}
-
-.post-nav-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-muted);
-}
-
-.post-nav-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink-primary);
-  line-height: 1.35;
 }
 
 /* =============================================================================
@@ -882,9 +744,7 @@ img {
     position: static;
     transform: none;
     padding: 20px 24px;
-    border: none;
     border-top: 1px solid var(--border-hairline);
-    border-radius: 0;
     background: var(--bg-surface);
   }
 }
@@ -935,14 +795,6 @@ img {
 
   .series-strip {
     padding: 20px;
-  }
-
-  .article-bottom-nav {
-    flex-direction: column;
-  }
-
-  .post-nav-card.next {
-    text-align: left;
   }
 
   .footer-social {
