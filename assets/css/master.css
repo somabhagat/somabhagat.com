@@ -783,22 +783,22 @@ img {
 
   .landing-banner-img {
     height: 220px;
-    object-position: 16% 12%;
+    object-position: 22% 12%;
   }
 
   .about-banner-frame img {
     height: 220px;
-    object-position: 18% 12%;
+    object-position: 22% 12%;
   }
 
   .landing-banner-copy {
-    left: 44%;
-    right: 14px;
+    left: 49%;
+    right: 12px;
   }
 
   .about-banner-copy {
-    left: 48%;
-    right: 14px;
+    left: 52%;
+    right: 12px;
   }
 
   .hero-kicker {
