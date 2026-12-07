@@ -170,6 +170,7 @@
   color: var(--ink-primary);
   padding: 2px 6px;
   border-radius: var(--radius-sm);
+  overflow-wrap: break-word;
 }
 
 .blog-wrap pre code {
@@ -177,6 +178,7 @@
   color: inherit;
   padding: 0;
   font-size: inherit;
+  overflow-wrap: normal;
 }
 
 .blog-wrap strong,
@@ -1839,9 +1841,12 @@
     border-bottom: 1px solid var(--border-hairline);
   }
 
-  .comp-table {
+  .comp-table,
+  .blog-wrap table {
     display: block;
+    max-width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .pullquote,
