@@ -572,36 +572,24 @@
     remains a strong P2P product with limited commercial reach.
   </p>
 
-  <div class="callout">
+  <div class="callout callout--cols">
     <div class="callout-label">Critical Open Questions &mdash; Mid-2026</div>
     <ul>
       <li>
-        <strong>Merchant Checkout UX:</strong> The redirect-based checkout flow
-        introduces friction versus one-click card-on-file. Until Wero achieves
-        tokenized credentials-on-file for returning customers, conversion rates
-        will lag at the point of payment decision &mdash; the highest-risk
-        moment in any checkout flow.
+        <strong>Merchant Checkout UX:</strong>
+        <span>The redirect-based checkout flow introduces friction versus one-click card-on-file. Until Wero achieves tokenized credentials-on-file for returning customers, conversion rates will lag at the point of payment decision &mdash; the highest-risk moment in any checkout flow.</span>
       </li>
       <li>
-        <strong>Cross-Border P2P:</strong> Wero currently operates within
-        national silos. The SPL interoperability layer that would allow a German
-        user to pay a French user directly via phone number is defined in the
-        EPC rulebook but adoption is not yet uniform across all participating
-        banks.
+        <strong>Cross-Border P2P:</strong>
+        <span>Wero currently operates within national silos. The SPL interoperability layer that would allow a German user to pay a French user directly via phone number is defined in the EPC rulebook but adoption is not yet uniform across all participating banks.</span>
       </li>
       <li>
-        <strong>Chargeback Equivalence:</strong> Irrevocable settlement is a
-        merchant benefit but a consumer risk. The absence of a structured
-        dispute resolution framework equivalent to the card chargeback mechanism
-        remains a regulatory and consumer trust gap that PSD3 may need to
-        address explicitly.
+        <strong>Chargeback Equivalence:</strong>
+        <span>Irrevocable settlement is a merchant benefit but a consumer risk. The absence of a structured dispute resolution framework equivalent to the card chargeback mechanism remains a regulatory and consumer trust gap that PSD3 may need to address explicitly.</span>
       </li>
       <li>
-        <strong>Big Tech NFC Entrenchment:</strong> Apple Pay and Google Pay are
-        embedded at the hardware layer via NFC. Wero&rsquo;s in-store POS
-        strategy requires bank app activation or QR code scanning &mdash; both
-        requiring active user choice over the passive tap that consumers have
-        habituated to.
+        <strong>Big Tech NFC Entrenchment:</strong>
+        <span>Apple Pay and Google Pay are embedded at the hardware layer via NFC. Wero&rsquo;s in-store POS strategy requires bank app activation or QR code scanning &mdash; both requiring active user choice over the passive tap that consumers have habituated to.</span>
       </li>
     </ul>
   </div>
@@ -615,37 +603,24 @@
     reconciliation, dispute handling, and conversion optimization downstream.
   </p>
 
-  <div class="callout">
+  <div class="callout callout--cols">
     <div class="callout-label">Integration Readiness &mdash; 2026</div>
     <ul>
       <li>
-        <strong>Audit PSP Wero certification:</strong> Not all payment service
-        providers have completed Wero acceptance certification. Verify the REST
-        API integration is live, the redirect flow is tested in staging, and the
-        PSP supports the pacs.008 / pacs.002 message pair for confirmation
-        handling.
+        <strong>Audit PSP Wero certification:</strong>
+        <span>Not all payment service providers have completed Wero acceptance certification. Verify the REST API integration is live, the redirect flow is tested in staging, and the PSP supports the pacs.008 / pacs.002 message pair for confirmation handling.</span>
       </li>
       <li>
-        <strong>Map ISO 20022 remittance fields:</strong> Wero&rsquo;s pacs.008
-        carries structured remittance information in the RmtInf element. Ensure
-        ERP and reconciliation logic is built to consume these structured fields
-        &mdash; not just the transaction amount &mdash; to enable automated
-        invoice matching.
+        <strong>Map ISO 20022 remittance fields:</strong>
+        <span>Wero&rsquo;s pacs.008 carries structured remittance information in the RmtInf element. Ensure ERP and reconciliation logic is built to consume these structured fields &mdash; not just the transaction amount &mdash; to enable automated invoice matching.</span>
       </li>
       <li>
-        <strong>Design for the SCA context switch:</strong> Authentication is
-        native to the user&rsquo;s banking app. Product teams must design for a
-        deliberate context switch: the user exits checkout, authenticates in the
-        bank app, and returns. Without explicit UX signposting, this reads as
-        abandonment. Reduce perceived drop-off with progress indicators and
-        deep-link return flows.
+        <strong>Design for the SCA context switch:</strong>
+        <span>Authentication is native to the user&rsquo;s banking app. Product teams must design for a deliberate context switch: the user exits checkout, authenticates in the bank app, and returns. Without explicit UX signposting, this reads as abandonment. Reduce perceived drop-off with progress indicators and deep-link return flows.</span>
       </li>
       <li>
-        <strong>Define an internal dispute SLA:</strong> Until formal chargeback
-        equivalence is mandated under PSD3, define an internal dispute handling
-        procedure. The irrevocability of SCT Inst means a reversed payment
-        requires a new credit transfer &mdash; not a card-style recall. Customer
-        service teams need a documented escalation path before go-live.
+        <strong>Define an internal dispute SLA:</strong>
+        <span>Until formal chargeback equivalence is mandated under PSD3, define an internal dispute handling procedure. The irrevocability of SCT Inst means a reversed payment requires a new credit transfer &mdash; not a card-style recall. Customer service teams need a documented escalation path before go-live.</span>
       </li>
     </ul>
   </div>

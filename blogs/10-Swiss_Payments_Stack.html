@@ -387,27 +387,28 @@
 SPC                          // Swiss Payments Code header
 0200                         // Version
 1                            // Coding Type (UTF-8)
-CH44 3099 9123 0008 8901 2  // QR-IBAN (30 in positions 5-6)
-S                            // Address type: S = structured
+CH44 3099 9123 0008 8901 2   // QR-IBAN (30 in positions 5-6)
+S                            // Creditor address type: S = structured
 Supplier GmbH                // Creditor name
-Bahnhofstrasse 1
-8001                         // Postal code
-Zürich
-CH                           // Country
-                             // Ultimate creditor (6 blank lines if absent)
+Bahnhofstrasse               // Creditor street
+1                            // Creditor building number
+8001                         // Creditor postal code
+Zürich                       // Creditor town
+CH                           // Creditor country
+                             // Ultimate creditor (7 blank lines if absent)
 125.00                       // Amount
 CHF                          // Currency
 S                            // Debtor address type: S = structured
 Max Muster                   // Debtor name
-Hauptstrasse 5
-3000
-Bern
-CH
+Hauptstrasse                 // Debtor street
+5                            // Debtor building number
+3000                         // Debtor postal code
+Bern                         // Debtor town
+CH                           // Debtor country
 QRR                          // Reference type: QR-Referenz
 21 00000 00003 13947 14300 09017  // 27-digit QR-Referenz (Modulo 10 check digit)
 Rechnungsnummer 9876         // Unstructured message (optional)
-EPD                          // End of payment data</pre
-    >
+EPD                          // End of payment data</pre>
   </div>
 
   <div class="warn-box">

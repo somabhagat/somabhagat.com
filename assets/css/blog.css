@@ -440,6 +440,7 @@
 }
 
 .lane {
+  position: relative;
   display: flex;
   align-items: center;
   border-bottom: 1px solid var(--border-hairline);
@@ -878,12 +879,16 @@
 }
 
 .path-line::after {
-  content: "\25BC";
+  content: "";
   position: absolute;
-  bottom: -8px;
-  left: -3.5px;
-  font-size: 10px;
-  color: var(--ink-muted);
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 7px solid var(--ink-muted);
 }
 
 .timeline-wrap {
@@ -1092,9 +1097,8 @@
 }
 
 .callout li {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  position: relative;
+  padding-left: 18px;
   font-size: 15px;
   color: var(--ink-body);
   line-height: 1.6;
@@ -1103,12 +1107,31 @@
 
 .callout li::before {
   content: "";
-  flex-shrink: 0;
+  position: absolute;
+  left: 0;
+  top: 9px;
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--theme-color);
+}
+
+.callout--cols li {
+  display: grid;
+  grid-template-columns: 10px 165px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+  padding-left: 0;
+  margin-bottom: 14px;
+}
+
+.callout--cols li::before {
+  position: static;
   margin-top: 9px;
+}
+
+.callout--cols li:last-child {
+  margin-bottom: 0;
 }
 
 .comp-table {
@@ -1482,8 +1505,8 @@
   width: 32px;
   height: 32px;
   border-radius: 6px;
-  background: #fcebeb;
-  color: #a32d2d;
+  background: var(--theme-bg-light);
+  color: var(--theme-color);
   font-size: 14px;
   font-weight: 700;
   display: flex;
@@ -1498,6 +1521,15 @@
   font-weight: 700;
   color: var(--ink-primary);
   margin-bottom: 4px;
+}
+
+.network-card p strong,
+.gap-card p strong,
+.step-content p strong {
+  display: inline;
+  font-size: inherit;
+  color: var(--theme-color);
+  margin-bottom: 0;
 }
 
 .network-card p,
@@ -1728,6 +1760,36 @@
   line-height: 1.65;
 }
 
+.did-you-know-box {
+  margin: 2.5rem 0;
+  padding: 24px 28px;
+  background-color: var(--theme-bg-light);
+  border-left: 4px solid var(--theme-color);
+  border-radius: 0 8px 8px 0;
+}
+
+.did-you-know-box h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--theme-text-dark);
+  margin: 0 0 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.did-you-know-box h3::before {
+  content: "\1F4A1";
+  font-size: 20px;
+}
+
+.did-you-know-box p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-body);
+  margin-bottom: 0;
+}
+
 /* =============================================================================
    RESPONSIVE OVERRIDES
    ============================================================================= */
@@ -1792,12 +1854,14 @@
     grid-template-columns: 1fr;
   }
 
-  .impact-list--cols li {
+  .impact-list--cols li,
+  .callout--cols li {
     grid-template-columns: 16px minmax(0, 1fr);
     row-gap: 4px;
   }
 
-  .impact-list--cols li > span {
+  .impact-list--cols li > span,
+  .callout--cols li > span {
     grid-column: 2;
   }
 }
