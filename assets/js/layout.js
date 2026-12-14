@@ -25,7 +25,7 @@
 
   function socialLink(href, label, icon) {
     return (
-      '<a class="social-icon-link" href="' + href + '" target="_blank" rel="noopener noreferrer" aria-label="' + label + '" title="' + label + '">' +
+      '<a class="social-icon-link" href="' + href + '" target="_blank" rel="noopener noreferrer" aria-label="' + label + '" title="' + label + '" data-umami-event="Social - ' + label + '">' +
       icon +
       "</a>"
     );
@@ -57,7 +57,7 @@
       '<a href="' + base + '/index.html"' + navClass("home") + ">Home</a>" +
       '<a href="' + base + '/allblogs.html"' + navClass("blogs") + ">Blogs</a>" +
       '<a href="' + base + '/about.html"' + navClass("about") + ">About</a>" +
-      '<a href="mailto:bhagatsoma@gmail.com">Contact</a>' +
+      '<a href="mailto:bhagatsoma@gmail.com" data-umami-event="Contact Email">Contact</a>' +
       "</nav>" +
       '<div class="nav-social" aria-label="Social profiles">' +
       headerSocial +
@@ -80,7 +80,7 @@
       '<a href="' + base + '/index.html">Home</a>' +
       '<a href="' + base + '/allblogs.html">Blogs</a>' +
       '<a href="' + base + '/about.html">About</a>' +
-      '<a href="mailto:bhagatsoma@gmail.com">Contact</a>' +
+      '<a href="mailto:bhagatsoma@gmail.com" data-umami-event="Contact Email">Contact</a>' +
       '<span class="footer-social" aria-label="Profiles">' +
       footerSocial +
       "</span>" +
@@ -95,4 +95,13 @@
       el.textContent = el.getAttribute("data-release-label");
     }
   });
+
+  var host = window.location.hostname;
+  if (host === "somabhagat.com" || host === "www.somabhagat.com") {
+    var umami = document.createElement("script");
+    umami.defer = true;
+    umami.src = "https://cloud.umami.is/script.js";
+    umami.setAttribute("data-website-id", "9683ceec-7e28-4272-a7d5-b9de6fe90150");
+    document.head.appendChild(umami);
+  }
 })();
