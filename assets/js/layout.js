@@ -89,10 +89,21 @@
       "</footer>";
   }
 
-  var today = new Date().toISOString().slice(0, 10);
+  var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var now = new Date();
+  var currentYM = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+  var currentLabel = months[now.getMonth()] + " " + now.getFullYear();
+
   document.querySelectorAll("[data-release-date]").forEach(function (el) {
-    if (today >= el.getAttribute("data-release-date")) {
-      el.textContent = el.getAttribute("data-release-label");
+    var releaseYM = (el.getAttribute("data-release-date") || "").slice(0, 7);
+    if (!releaseYM) return;
+    if (currentYM >= releaseYM) {
+      var parts = releaseYM.split("-");
+      el.textContent =
+        el.getAttribute("data-release-label") ||
+        (months[parseInt(parts[1], 10) - 1] + " " + parts[0]);
+    } else {
+      el.textContent = currentLabel;
     }
   });
 

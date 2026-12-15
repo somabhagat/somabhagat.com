@@ -310,10 +310,74 @@
         </div>
     </div>
 
-    <h2>Technical Infrastructure: TIPS vs RT1</h2>
-    <p class="section-intro">The speed of SEPA Instant requires a "central" clearing layer that never sleeps.</p>
+    <h2 id="settlement-infrastructure">Technical Infrastructure: T2 vs. TIPS vs. RT1</h2>
+    <p class="section-intro">The speed of SEPA Instant requires a "central" clearing layer that never sleeps—distinct from the Eurosystem's wholesale RTGS highway.</p>
 
-    <p>Two primary systems handle this pan-European clearing: <strong>TIPS</strong> (TARGET Instant Payment Settlement), operated by the ECB, and <strong>RT1</strong>, operated by EBA CLEARING. In H1 2025, retail systems processed 55.7 billion transactions worth €26.2 trillion. As volume shifts toward instant, these engines are being optimized for massive horizontal scale.</p>
+    <p>Two primary systems handle pan-European instant clearing: <strong>TIPS</strong> (TARGET Instant Payment Settlement), operated by the ECB, and <strong>RT1</strong>, operated by EBA CLEARING. Meanwhile, high-value interbank transfers and netted retail batch files (such as STEP2 card and SCT clearing cycles) settle on <strong>T2</strong> (formerly TARGET2). In H1 2025, retail systems processed 55.7 billion transactions worth €26.2 trillion. A recurring architectural question in European treasury design is whether T2 is "slower" than TIPS and RT1—it is, not because of inferior engineering, but because they serve completely different settlement layers.</p>
+
+    <table class="comp-table">
+        <thead>
+            <tr>
+                <th style="width: 22%;">Dimension</th>
+                <th style="width: 26%;">T2 (TARGET2)</th>
+                <th style="width: 26%;">TIPS</th>
+                <th style="width: 26%;">RT1</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Operator &amp; Layer</strong></td>
+                <td>Eurosystem (Wholesale RTGS)</td>
+                <td>Eurosystem (Instant Settlement Engine)</td>
+                <td>EBA CLEARING (Private Instant Clearing &amp; Settlement Mechanism [CSM])</td>
+            </tr>
+            <tr>
+                <td><strong>Settlement Asset</strong></td>
+                <td>Central bank money (risk-free)</td>
+                <td>Central bank money (risk-free)</td>
+                <td>Clears privately; liquidity backed by TIPS-linked accounts</td>
+            </tr>
+            <tr>
+                <td><strong>Operating Hours</strong></td>
+                <td>Business days (Mon–Fri, ~06:45–19:30 CET)</td>
+                <td>24/7/365 continuous</td>
+                <td>24/7/365 continuous</td>
+            </tr>
+            <tr>
+                <td><strong>Speed &amp; Role</strong></td>
+                <td>Real-time gross settlement; settles netted STEP2 batches across scheduled daily windows</td>
+                <td>&lt;100ms technical processing; &lt;10s end-to-end retail finality</td>
+                <td>Sub-second clearing; &lt;10s end-to-end for SCT Inst &amp; instant push flows</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Liquidity &amp; Default Safeguards in T2</h3>
+    <p>Because T2 settles obligations in central bank money—the ultimate risk-free asset—the Eurosystem enforces strict guardrails so a shortfall at one bank never leaves another unpaid or triggers systemic contagion:</p>
+
+    <div class="flow">
+        <div class="flow-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+                <strong>The Cover Principle (No Uncollateralized Overdrafts)</strong>
+                <p>Unlike commercial correspondent accounts, T2 will not execute a settlement instruction if the sending bank lacks sufficient reserve balance or pre-arranged credit. Insufficiently funded obligations are held in a settlement queue rather than creating an unbacked overdraft.</p>
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+                <strong>Liquidity-Saving Mechanisms (LSM)</strong>
+                <p>T2 runs continuous bilateral and multilateral offsetting algorithms against queued payments, matching incoming and outgoing obligations across participants so banks do not need to lock up excessive cash reserves to clear net positions.</p>
+            </div>
+        </div>
+        <div class="flow-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+                <strong>Collateralized Intraday Credit &amp; Loss-Sharing Rules</strong>
+                <p>If a bank faces an intraday cash gap, it can borrow instantly from its National Central Bank (such as Deutsche Bundesbank) by pledging eligible collateral like sovereign bonds. In the extreme event of a bank failure, pre-funded collateral pools and clearing-house loss-sharing rules isolate the default.</p>
+            </div>
+        </div>
+    </div>
 
     <div style="margin:2rem 0;">
         <div style="display:flex;gap:16px;margin-bottom:10px;font-size:12px;color:#767676;flex-wrap:wrap;">

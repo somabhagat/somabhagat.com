@@ -1,5 +1,6 @@
 # Private notes, drafts, and local workspace metadata
 private/
+AGENTS.md
 *.code-workspace
 *.ods
 *session_summary*.md

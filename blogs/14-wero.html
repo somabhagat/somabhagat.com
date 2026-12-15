@@ -344,6 +344,108 @@
     </div>
   </div>
 
+  <h2>In-Store POS Execution: Running Wero on Existing Card Terminals</h2>
+  <p class="section-intro">
+    Merchants do not need to rip out Verifone, Ingenico, or PAX card terminals
+    to accept Wero. Modern point-of-sale hardware adopts A2A acceptance via
+    over-the-air software modules and dual-protocol routing.
+  </p>
+
+  <p>
+    A common operational objection to European A2A schemes is physical retail
+    hardware: if checkout counters are already built around Visa and Mastercard
+    EMV readers, how does an account-to-account wallet run in-store? Modern
+    payment terminals are specialized Android or Linux computers with displays,
+    network connectivity, and POS/ECR integration. Acquirers and PSPs push a
+    Wero acceptance module <strong>over the air (OTA)</strong> through their
+    Terminal Management System (TMS) to run alongside the legacy EMV card
+    application.
+  </p>
+
+  <p>
+    At the protocol layer, <strong>Nexo Standards</strong> (ISO 20022-aligned
+    terminal messaging) decouple the point of interaction from the back-end
+    rail. A single terminal can dispatch traditional card taps over
+    <code>ISO 8583</code> to card networks while routing Wero requests over
+    <code>ISO 20022 / JSON</code> straight to a SEPA Instant gateway. In
+    physical retail, execution spans four models:
+  </p>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <strong>Dynamic Merchant-Presented QR (Primary Model)</strong>
+        <p>
+          The terminal renders a single-use QR code aligned with the European
+          Payments Council <strong>EPC024-22</strong> specification (encoding
+          amount, currency, merchant ID, and a 35-character end-to-end
+          reconciliation ID). The shopper scans with their Wero or banking app,
+          approves via device biometrics, and funds settle over TIPS/RT1 in
+          seconds with an instant callback to the POS.
+        </p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <strong>Contactless NFC Tap via CPACE (Roadmap)</strong>
+        <p>
+          To match card tap-and-go ergonomics without relying on US scheme
+          kernels, Wero&rsquo;s NFC roadmap leverages <strong>CPACE</strong>
+          (Card Payment Acceptance Environments)&mdash;the sovereign European
+          contactless EMV specification. Existing terminal NFC readers accept
+          smartphone Host Card Emulation (HCE) A2A tokens via a software kernel
+          update.
+        </p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <strong>Static QR Stickers &amp; App-to-App Deep Linking</strong>
+        <p>
+          Unattended or low-cost endpoints (parking meters, vending machines,
+          market stalls) use static QR stickers linked to a merchant alias,
+          while mobile self-checkout (Scan &amp; Go) triggers OS-level universal
+          links for native handoff to the customer&rsquo;s banking app.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <table class="comp-table">
+    <thead>
+      <tr>
+        <th style="width: 30%;">Terminal Type</th>
+        <th style="width: 22%;">Hardware Swap?</th>
+        <th style="width: 48%;">How Wero Acceptance Is Enabled</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Smart Terminals (Android / Touch)</strong></td>
+        <td>No</td>
+        <td>OTA update adds Wero app; renders dynamic EPC024-22 QR codes on screen (or scans consumer QR via camera).</td>
+      </tr>
+      <tr>
+        <td><strong>Countertop Terminals (Color / Mono)</strong></td>
+        <td>No</td>
+        <td>Firmware update renders dynamic EPC QR code on the existing display.</td>
+      </tr>
+      <tr>
+        <td><strong>Integrated ECR / Self-Checkout</strong></td>
+        <td>No</td>
+        <td>POS software patch displays the dynamic QR on the customer-facing checkout screen.</td>
+      </tr>
+      <tr>
+        <td><strong>Legacy Keypad-Only Terminals</strong></td>
+        <td>Rarely (optional)</td>
+        <td>Static QR sticker at the counter, or optional upgrade to a graphical display terminal.</td>
+      </tr>
+    </tbody>
+  </table>
+
   <h2>The Strategic Logic: Why Banks Built This</h2>
 
   <p>
